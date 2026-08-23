@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COLUMNS, isColumnKey, listByColumn, resolveLocale, type Article } from "@dkc/content";
-import { ArticleCard } from "@/components/article-card";
+import { GridCard } from "@/components/cards";
 import { Footer } from "@/components/footer";
 import { Masthead } from "@/components/masthead";
 import { viewCountsBySlug } from "@/lib/popularity";
@@ -99,7 +99,7 @@ export default async function ColumnPage({
         </div>
 
         <div className="grid3">
-          {articles.map((a) => <ArticleCard key={a.slug} article={a} locale={locale} />)}
+          {articles.map((a) => <GridCard key={a.slug} article={a} locale={locale}/>)}
         </div>
 
         {all.length === 0 && (

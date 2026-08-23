@@ -4,7 +4,7 @@ import {
   COLUMNS, findTranslations, getArticle, listByColumn, previewOf, resolveLocale,
 } from "@dkc/content";
 import { isEntitled, PLAN_DEFINITIONS } from "@dkc/entitlements";
-import { ArticleCard } from "@/components/article-card";
+import { GridCard } from "@/components/cards";
 import { Footer } from "@/components/footer";
 import { Masthead } from "@/components/masthead";
 import { currentEntitlement } from "@/lib/entitlements";
@@ -145,7 +145,7 @@ export default async function ArticlePage({
             <span className="sec-title">{locale === "ja" ? "続けて読む" : "Read next"}</span>
           </div>
           <div className="grid3">
-            {related.map((a) => <ArticleCard key={a.slug} article={a} locale={locale} size="s" />)}
+            {related.map((a) => <GridCard key={a.slug} article={a} locale={locale}/>)}
           </div>
         </section>
       )}
