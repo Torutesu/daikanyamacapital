@@ -1,160 +1,224 @@
 import Link from "next/link";
-import { COLUMNS, ORDERED_COLUMNS, listArticles, listByColumn, resolveLocale } from "@dkc/content";
-import { PLAN_DEFINITIONS } from "@dkc/entitlements";
+import { listArticles, resolveLocale, type Article, type Locale } from "@dkc/content";
 import { ArticleCard } from "@/components/article-card";
 import { Footer } from "@/components/footer";
 import { Masthead } from "@/components/masthead";
+import { HOME_SECTIONS, type HomeSection } from "@/lib/home-sections";
 import { track } from "@/lib/analytics";
 
 export const dynamic = "force-dynamic";
 
 const COPY = {
   ja: {
-    floors: "毎週かならず届く2本",
-    floorNote: "その上に、実践（月2）と批評（月1）。乗せ物が書けない週があっても、床は落ちない。",
     products: "つくっているもの",
-    productsNote: "アプリは無料。メンバーは全部の Pro 機能が使える",
-    writers: "書き手",
-    more: "もっと読む",
-    bandTitle: "記事とアプリとコミュニティを、ひとつの購読に。",
-    bandBody: "制作ログは誰でも全文読めます。有料になるのは、定点観測の全順位と時系列、アプリの Pro 機能、コミュニティ。",
-    perMonth: "/ 月",
-    annual: (n: number) => `年払いなら ¥${n.toLocaleString("ja-JP")}（実質2ヶ月ぶん無料）`,
-    subscribe: "購読する",
-    cancel: "月払いはいつでも停止できます",
-    empty: "記事を content/ 配下に置くとここに並びます。",
+    comingTitle: "近く増えます",
+    comingBody: "次のアプリは制作ログで先に出しています。公開前に触りたい方はベータに登録してください。",
+    comingCta: "ベータに登録する",
+    tryIt: "使ってみる",
+    columnists: "連載から",
+    columnistMore: (n: string) => `${n} の記事をもっと読む`,
+    podcast: "ポッドキャスト",
+    podcastLead: "毎週、作っている人と、作り方の話をします。",
+    studioTitle: "AI の導入計画を立てるのをやめて、動かすところから始める。",
+    studioBody: "私たちが自分たちのために作った仕組みを、そのまま持ち込みます。研修と、最初の1本の実装まで。",
+    studioCta: "詳しく見る",
+    episodes: "最新のエピソード",
   },
   en: {
-    floors: "Two things, every week",
-    floorNote: "Practice (twice a month) and Essays (monthly) sit on top. The floor never drops.",
     products: "What we build",
-    productsNote: "The apps are free. Members get every Pro feature.",
-    writers: "Writers",
-    more: "Read more",
-    bandTitle: "Articles, apps and community — one subscription.",
-    bandBody: "The Build Log is always free. What's paid: full rankings and history, Pro features, and the community.",
-    perMonth: "/ mo",
-    annual: () => "Billed annually at $190",
-    subscribe: "Subscribe",
-    cancel: "Cancel any time on monthly",
-    empty: "Drop MDX files under content/ to populate this page.",
+    comingTitle: "More coming soon",
+    comingBody: "The next app shows up in the Build Log first. Join the beta to use it before release.",
+    comingCta: "Join the beta",
+    tryIt: "Try it",
+    columnists: "From our columnists",
+    columnistMore: (n: string) => `Read more from ${n}`,
+    podcast: "Podcast",
+    podcastLead: "Every week, we talk with people who build, about how they build.",
+    studioTitle: "Stop planning your AI strategy. Start running it.",
+    studioBody: "We bring in the machinery we built for ourselves — training, plus the first implementation.",
+    studioCta: "Learn more",
+    episodes: "Latest episodes",
   },
 } as const;
 
+const PRODUCTS = [
+  "[プロダクト 1]", "[プロダクト 2]", "[プロダクト 3]",
+  "[プロダクト 4]", "[プロダクト 5]", "[プロダクト 6]",
+];
+
+const EPISODES = [
+  { n: "第 3 回", title: "[ゲスト名]と、作りながら考えることについて" },
+  { n: "第 2 回", title: "[ゲスト名]と、やめた自動化の話" },
+  { n: "第 1 回", title: "[ゲスト名]と、毎週出し続ける仕組み" },
+];
+
+function pick(all: Article[], section: HomeSection): Article[] {
+  const s = section.source;
+  const matched =
+    s.kind === "latest" ? all
+    : s.kind === "column" ? all.filter((a) => a.column === s.column)
+    : all.filter((a) => a.tags.includes(s.tag));
+  return matched.slice(0, section.count);
+}
+
+function Section({
+  section, items, locale,
+}: { section: HomeSection; items: Article[]; locale: Locale }) {
+  return (
+    <section className="wrap" style={{ padding: "0 3.5rem 3.4rem" }}>
+      <div className="sec-head">
+        <span className="sec-title">{section.title[locale]}</span>
+      </div>
+      {items.length === 0 ? (
+        <p className="dim" style={{ margin: 0, fontSize: ".84rem" }}>{section.hint[locale]}</p>
+      ) : (
+        <div style={{ display: "grid", gap: "1.75rem", gridTemplateColumns: `repeat(${section.across}, minmax(0, 1fr))` }}>
+          {items.map((a) => (
+            <ArticleCard key={a.slug} article={a} locale={locale} size={section.across === 5 ? "s" : "m"} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = resolveLocale((await params).locale);
-  const copy = COPY[locale];
+  const c = COPY[locale];
   const all = await listArticles(locale);
-  const lead = all[0];
-
-  // JSX の中で await しない。連載ごとの記事は先に揃えてから描く
-  const sections = await Promise.all(
-    ORDERED_COLUMNS.map(async (column) => ({
-      column,
-      items: (await listByColumn(locale, column.key)).slice(0, 4),
-    })),
-  );
 
   await track({ name: "lp_view", locale });
+
+  // 連載から: いちばん本数の多い書き手を出す
+  const byAuthor = new Map<string, Article[]>();
+  for (const a of all) byAuthor.set(a.author, [...(byAuthor.get(a.author) ?? []), a]);
+  const [columnist, columnistArticles] =
+    [...byAuthor.entries()].sort((x, y) => y[1].length - x[1].length)[0] ?? ["", []];
 
   return (
     <>
       <Masthead locale={locale} />
 
-      {/* 1画面目は編集面。SaaS の LP ではなく、出版物の1面として組む */}
-      {lead && (
-        <section className="wrap" style={{ padding: "3.5rem 3.5rem 3rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.55fr) minmax(0,1fr)", gap: "3.5rem", alignItems: "start" }}>
-            <div>
-              <span className="kicker">{COLUMNS[lead.column].title[locale]}</span>
-              <h1 style={{ margin: ".8rem 0 1rem", fontSize: "2.9rem", lineHeight: 1.32, textWrap: "pretty" }}>
-                <Link href={`/${locale}/articles/${lead.slug}`}>{lead.title}</Link>
-              </h1>
-              <p className="muted" style={{ margin: "0 0 1.3rem", fontSize: "1.05rem", lineHeight: 1.85, maxWidth: "44ch" }}>
-                {lead.summary}
-              </p>
-              <div className="byline" style={{ fontSize: ".85rem" }}>
-                <span className="avatar" style={{ width: 30, height: 30 }} />
-                <span style={{ fontWeight: 700, color: "var(--ink)" }}>{lead.author}</span>
-                <span className="dim">{lead.publishedAt} · {lead.readingMinutes} min</span>
-              </div>
+      {/* 1. アンカー企画 — 2件・2列 */}
+      <section className="wrap" style={{ padding: "3.2rem 3.5rem 3rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.35fr) minmax(0,1fr)", gap: "3.5rem", alignItems: "center" }}>
+          <div>
+            <h1 style={{ margin: "0 0 1rem", fontSize: "3rem", lineHeight: 1.3, textWrap: "pretty" }}>
+              [今期のアンカー企画の見出し]
+            </h1>
+            <p className="muted" style={{ margin: "0 0 1.6rem", fontSize: "1.05rem", lineHeight: 1.85, maxWidth: "46ch" }}>
+              [その企画がどういうものか、1〜2文で。参考媒体では年次カンファレンスがここに入っている]
+            </p>
+            <div style={{ display: "flex", gap: ".8rem", flexWrap: "wrap" }}>
+              <Link href={`/${locale}/columns/buildlog`} className="btn">[主たる導線]</Link>
+              <Link href={`/${locale}/columns/watch`} className="btn btn-ghost">[副たる導線]</Link>
             </div>
-
-            <aside style={{ borderLeft: "1px solid var(--rule)", paddingLeft: "2.2rem" }}>
-              <div className="eyebrow" style={{ marginBottom: "1rem" }}>{copy.floors}</div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.3rem" }}>
-                {ORDERED_COLUMNS.slice(0, 2).map((c) => (
-                  <div key={c.key}>
-                    <div className="serif" style={{ fontSize: "1.05rem", fontWeight: 700 }}>
-                      <Link href={`/${locale}/columns/${c.key}`}>{c.title[locale]}</Link>
-                      <span className="dim" style={{ fontFamily: "var(--sans)", fontSize: ".7rem", fontWeight: 400, letterSpacing: ".1em", marginLeft: ".6rem" }}>
-                        {c.cadence[locale]}
-                      </span>
-                    </div>
-                    <p className="muted" style={{ margin: ".3rem 0 0", fontSize: ".82rem" }}>{c.tagline[locale]}</p>
-                  </div>
-                ))}
-                <hr className="rule" />
-                <p className="dim" style={{ margin: 0, fontSize: ".78rem", lineHeight: 1.8 }}>{copy.floorNote}</p>
-              </div>
-            </aside>
+            <p className="dim" style={{ margin: "1.1rem 0 0", fontSize: ".8rem", letterSpacing: ".04em" }}>
+              [日付] | [時間] | [場所]
+            </p>
           </div>
-        </section>
-      )}
+          <div style={{ border: "1px solid var(--rule)", background: "var(--paper-2)", aspectRatio: "4 / 3" }} />
+        </div>
+      </section>
 
-      {/* 連載ごとのセクション。構造は columns.ts が決めている */}
-      {sections.map(({ column, items }) =>
-        items.length === 0 ? null : (
-          <section key={column.key} className="wrap" style={{ padding: "0 3.5rem 3.8rem" }}>
-            <div className="sec-head">
-              <Link href={`/${locale}/columns/${column.key}`} className="sec-title">{column.title[locale]}</Link>
-              <span className="sec-note">{column.cadence[locale]}</span>
-            </div>
-            <div className="grid4">
-              {items.map((a) => <ArticleCard key={a.slug} article={a} locale={locale} />)}
-            </div>
-          </section>
-        ),
-      )}
+      {/* 2-3. 最新 / 最新のエッセイ */}
+      {HOME_SECTIONS.slice(0, 2).map((s) => (
+        <Section key={s.key} section={s} items={pick(all, s)} locale={locale} />
+      ))}
 
-      {all.length === 0 && <p className="wrap muted" style={{ padding: "0 3.5rem 3rem" }}>{copy.empty}</p>}
-
-      <section className="wrap" style={{ padding: "0 3.5rem 3.8rem" }}>
+      {/* 4. プロダクト — 6件・3列 */}
+      <section className="wrap" style={{ padding: "0 3.5rem 2rem" }}>
         <div className="sec-head">
-          <Link href={`/${locale}/products`} className="sec-title">{copy.products}</Link>
-          <span className="sec-note">{copy.productsNote}</span>
+          <Link href={`/${locale}/products`} className="sec-title">{c.products}</Link>
         </div>
         <div className="grid3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} style={{ border: "1px solid var(--rule)", background: "var(--card)", padding: "1.6rem", display: "flex", flexDirection: "column", gap: ".7rem", minHeight: "13rem" }}>
-              <div style={{ width: 34, height: 34, border: "1px solid var(--ink)", borderRadius: 3 }} />
-              <div className="serif" style={{ fontSize: "1.2rem", fontWeight: 700 }}>[プロダクト {i}]</div>
-              <p className="muted" style={{ margin: 0, fontSize: ".84rem", flexGrow: 1 }}>[何をする道具か、1〜2文で]</p>
-              <Link href={`/${locale}/products`} style={{ fontSize: ".8rem", fontWeight: 700, borderBottom: "1px solid var(--ink)", alignSelf: "flex-start" }}>
-                {locale === "ja" ? "使ってみる" : "Try it"}
+          {PRODUCTS.map((name) => (
+            <div key={name} style={{ border: "1px solid var(--rule)", background: "var(--card)", padding: "1.5rem", display: "flex", flexDirection: "column", gap: ".7rem", minHeight: "11rem" }}>
+              <div style={{ width: 32, height: 32, border: "1px solid var(--ink)", borderRadius: 3 }} />
+              <div className="serif" style={{ fontSize: "1.1rem", fontWeight: 700 }}>{name}</div>
+              <p className="muted" style={{ margin: 0, fontSize: ".82rem", flexGrow: 1 }}>[何をする道具か、1文で]</p>
+              <Link href={`/${locale}/products`} style={{ fontSize: ".78rem", fontWeight: 700, borderBottom: "1px solid var(--ink)", alignSelf: "flex-start" }}>
+                {c.tryIt}
               </Link>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="wrap" style={{ padding: "0 3.5rem 4rem" }}>
-        <div style={{ border: "2px solid var(--ink)", padding: "2.6rem", display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: "3rem", alignItems: "center" }}>
-          <div>
-            <h2 style={{ margin: "0 0 .7rem", fontSize: "1.9rem", lineHeight: 1.4 }}>{copy.bandTitle}</h2>
-            <p className="muted" style={{ margin: 0, fontSize: ".95rem", maxWidth: "46ch" }}>{copy.bandBody}</p>
+      {/* 5. 近日公開 / ベータ募集 */}
+      <section className="wrap" style={{ padding: "0 3.5rem 3.4rem" }}>
+        <div style={{ border: "1px dashed var(--rule)", padding: "1.8rem", display: "flex", gap: "2rem", alignItems: "center", flexWrap: "wrap" }}>
+          <div style={{ flex: 1, minWidth: "21rem" }}>
+            <div className="serif" style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: ".35rem" }}>{c.comingTitle}</div>
+            <p className="muted" style={{ margin: 0, fontSize: ".86rem" }}>{c.comingBody}</p>
           </div>
-          <div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: ".5rem", marginBottom: ".3rem" }}>
-              <span className="serif" style={{ fontSize: "2.4rem", fontWeight: 800 }}>
-                {locale === "ja" ? `¥${PLAN_DEFINITIONS.member.price.jpy?.toLocaleString("ja-JP")}` : `$${PLAN_DEFINITIONS.member.price.usd}`}
-              </span>
-              <span className="muted" style={{ fontSize: ".85rem" }}>{copy.perMonth}</span>
+          <Link href={`/${locale}/products`} className="btn btn-ghost">{c.comingCta}</Link>
+        </div>
+      </section>
+
+      {/* 6-10. テーマ別の節 */}
+      {HOME_SECTIONS.slice(2).map((s) => (
+        <Section key={s.key} section={s} items={pick(all, s)} locale={locale} />
+      ))}
+
+      {/* 11. 連載から */}
+      {columnist && (
+        <section className="wrap" style={{ padding: "0 3.5rem 3.4rem" }}>
+          <div className="sec-head"><span className="sec-title">{c.columnists}</span></div>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,2fr)", gap: "3rem", alignItems: "start" }}>
+            <div style={{ border: "1px solid var(--rule)", background: "var(--card)", padding: "1.5rem" }}>
+              <span className="avatar" style={{ width: 56, height: 56 }} />
+              <div className="serif" style={{ fontSize: "1.2rem", fontWeight: 700, marginTop: ".8rem" }}>{columnist}</div>
+              <p className="muted" style={{ margin: ".5rem 0 0", fontSize: ".84rem" }}>[肩書きと、何を書く人か]</p>
             </div>
-            <p className="dim" style={{ margin: "0 0 1.2rem", fontSize: ".8rem" }}>{copy.annual(24800)}</p>
-            <Link href={`/${locale}/pricing`} className="btn" style={{ width: "100%" }}>{copy.subscribe}</Link>
-            <p className="dim" style={{ margin: ".7rem 0 0", fontSize: ".72rem", textAlign: "center" }}>{copy.cancel}</p>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {columnistArticles.slice(0, 4).map((a) => (
+                <Link key={a.slug} href={`/${locale}/articles/${a.slug}`}
+                  style={{ display: "flex", gap: "1.2rem", padding: ".85rem 0", borderTop: "1px solid var(--rule-soft)" }}>
+                  <span className="dim" style={{ fontSize: ".76rem", width: "5.5rem", flexShrink: 0 }}>{a.publishedAt}</span>
+                  <span className="serif" style={{ fontSize: ".98rem", fontWeight: 500 }}>{a.title}</span>
+                </Link>
+              ))}
+              <Link href={`/${locale}/columns/buildlog`} style={{ fontSize: ".82rem", fontWeight: 700, marginTop: "1rem", borderBottom: "1px solid var(--ink)", alignSelf: "flex-start" }}>
+                {c.columnistMore(columnist)}
+              </Link>
+            </div>
           </div>
+        </section>
+      )}
+
+      {/* 12. ポッドキャスト — 3件 */}
+      <section className="wrap" style={{ padding: "0 3.5rem 3.4rem" }}>
+        <div className="sec-head">
+          <Link href={`/${locale}/podcast`} className="sec-title">{c.podcast}</Link>
+          <span className="sec-note">{c.podcastLead}</span>
+        </div>
+        <div style={{ display: "flex", gap: "1.2rem", marginBottom: "1.4rem" }} className="dim">
+          {["YouTube", "Spotify", "Apple Podcasts"].map((p) => (
+            <span key={p} style={{ fontSize: ".78rem", borderBottom: "1px solid var(--rule)" }}>{p}</span>
+          ))}
+        </div>
+        <div className="grid3">
+          {EPISODES.map((e) => (
+            <article key={e.n} style={{ display: "flex", flexDirection: "column", gap: ".6rem" }}>
+              <div className="cover" style={{ background: "var(--paper-2)" }}>
+                <div className="serif" style={{ fontSize: "1.6rem" }}>{e.n}</div>
+              </div>
+              <h3 style={{ margin: 0, fontSize: "1rem" }}>{e.title}</h3>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 13. 法人向け */}
+      <section style={{ borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)", background: "var(--paper-2)" }}>
+        <div className="wrap" style={{ padding: "3rem 3.5rem", display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(0,1fr)", gap: "3rem", alignItems: "center" }}>
+          <div>
+            <h2 style={{ margin: "0 0 .8rem", fontSize: "1.9rem", lineHeight: 1.4 }}>{c.studioTitle}</h2>
+            <p className="muted" style={{ margin: "0 0 1.3rem", fontSize: ".95rem", maxWidth: "44ch" }}>{c.studioBody}</p>
+            <Link href={`/${locale}/studio`} className="btn">{c.studioCta}</Link>
+          </div>
+          <div style={{ border: "1px solid var(--rule)", background: "var(--card)", aspectRatio: "4 / 3" }} />
         </div>
       </section>
 
