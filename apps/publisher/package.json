@@ -1,0 +1,16 @@
+{
+  "name": "@dkc/publisher",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "tsx src/login.ts",
+    "publish": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dkc/db": "workspace:*",
+    "playwright-core": "^1.56.0"
+  },
+  "devDependencies": { "tsx": "^4.20.6", "typescript": "^5.9.2", "@types/node": "^22.15.0" }
+}

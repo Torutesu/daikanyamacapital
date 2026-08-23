@@ -3,6 +3,7 @@ import { repurpose, resolveAdapter } from "@dkc/social";
 import { campaignId, getWeeklyDataset } from "@/lib/weekly";
 import { getSession, isAdmin } from "@/lib/session";
 import { CopyButton } from "./copy-button";
+import { approveAll, approvePost, skipPost } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -26,10 +27,19 @@ export default async function AdminPage() {
   }
 
   const posts = await loadQueue();
+  const pending = posts.filter((p) => p.status === "draft").length;
 
   return (
     <main className="wrap wrap-wide">
       <h1>投稿キュー</h1>
+      <p className="muted">
+        承認待ち <strong>{pending}</strong> 件。承認するまで、どの経路からも外には出ません。
+      </p>
+      {pending > 0 && hasSupabase && (
+        <form action={approveAll} style={{ margin: "1rem 0" }}>
+          <button className="btn" type="submit">まとめて承認（{pending} 件）</button>
+        </form>
+      )}
       {!hasSupabase && (
         <p className="muted">
           Supabase が未設定のため、今週ぶんの下書きをその場で生成して表示しています。
@@ -42,7 +52,7 @@ export default async function AdminPage() {
           <thead>
             <tr>
               <th>予定</th><th>面</th><th>言語</th><th>種類</th>
-              <th>投稿方法</th><th>状態</th><th>本文</th><th></th>
+              <th>投稿方法</th><th>状態</th><th>本文</th><th>操作</th>
             </tr>
           </thead>
           <tbody>
@@ -71,7 +81,25 @@ export default async function AdminPage() {
                       </div>
                     ))}
                   </td>
-                  <td><CopyButton text={p.body} label="本文をコピー" /></td>
+                  <td style={{ whiteSpace: "nowrap" }}>
+                    <CopyButton text={p.body} label="本文をコピー" />
+                    {p.status === "draft" && hasSupabase && (
+                      <>
+                        <form action={approvePost} style={{ display: "inline", marginLeft: ".4rem" }}>
+                          <input type="hidden" name="id" value={p.id} />
+                          <button className="btn" type="submit"
+                            style={{ padding: ".35rem .7rem", fontSize: ".8rem" }}>承認</button>
+                        </form>
+                        <form action={skipPost} style={{ display: "inline", marginLeft: ".4rem" }}>
+                          <input type="hidden" name="id" value={p.id} />
+                          <button type="submit" className="btn"
+                            style={{ padding: ".35rem .7rem", fontSize: ".8rem",
+                                     background: "transparent", color: "var(--ink-2)",
+                                     border: "1px solid var(--line)" }}>見送る</button>
+                        </form>
+                      </>
+                    )}
+                  </td>
                 </tr>
               );
             })}

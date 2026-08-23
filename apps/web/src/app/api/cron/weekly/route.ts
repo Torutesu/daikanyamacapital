@@ -5,6 +5,7 @@ import { renderRankingSet } from "@dkc/charts";
 import { hasSupabase, serviceClient } from "@dkc/db";
 import { repurpose } from "@dkc/social";
 import { campaignId, getWeeklyDataset } from "@/lib/weekly";
+import { notifyPendingApproval } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -62,10 +63,16 @@ export async function GET(request: NextRequest) {
     campaign,
   });
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
+
   if (hasSupabase) {
-    await serviceClient().from("social_posts").insert(drafts);
+    const { data: inserted } = await serviceClient()
+      .from("social_posts").insert(drafts).select("id, platform, locale, variant, scheduled_at, body");
+    // 生成しただけでは何も起きない。人が承認して初めて動き出す
+    await notifyPendingApproval(baseUrl, inserted ?? []);
   } else {
     console.info(`[weekly] ${drafts.length} drafts generated (Supabase 未設定のため保存はスキップ)`);
+    await notifyPendingApproval(baseUrl, drafts.map((d, i) => ({ ...d, id: `preview-${i}` })));
   }
 
   return NextResponse.json({ campaign, charts: media.length * 2, drafts: drafts.length });

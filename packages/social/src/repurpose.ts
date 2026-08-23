@@ -1,5 +1,6 @@
 import type { SocialPlatform } from "@dkc/db";
 import { WEEKLY_SLOTS, jst, type SlotSpec } from "./schedule";
+import { buildVideoScript, formatScript } from "./script";
 
 /**
  * 1本 → 多アセットのリパーパス（03-distribution.md 3）。
@@ -83,14 +84,18 @@ function buildBody(input: RepurposeInput, slot: SlotSpec): string {
   }
 
   if (platform === "instagram" || platform === "tiktok") {
-    // 最初の1.5秒で数字を出す
-    const lead = top[0]!;
-    return [
-      `【フック】${lead.label}、${fmt(lead.value, input.unit, locale)}。`,
-      `【展開】${input.summary[locale]}`,
-      `【リスト】${list(5)}`,
-      `【CTA】全順位はプロフィールから。`,
-    ].join("\n");
+    // 動画は人が撮る。ここが出すのは秒単位まで確定した台本だけ
+    return formatScript(
+      buildVideoScript({
+        title,
+        summary: input.summary[locale],
+        items: input.items,
+        unit: input.unit ?? "",
+        locale,
+        variant,
+      }),
+      locale,
+    );
   }
 
   if (platform === "note") {
