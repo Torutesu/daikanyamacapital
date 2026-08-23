@@ -4,336 +4,304 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --paper:#f7f4ee; --paper-2:#efeae0; --card:#fdfcf9;
-      --ink:#16130f; --ink-2:#57514a; --ink-3:#8a8177;
-      --rule:#ded5c6; --rule-soft:#eae3d6;
-      --ai:#24405c;            /* 藍 — 唯一のアクセント */
-      --shu:#b5442a;           /* 朱 — 強調のみ、多用しない */
+      --bg:#0b0b0b; --surface:#141311; --surface-2:#1b1917;
+      --ink:#f7f4ee; --ink-2:#9c958b; --ink-3:#6b655d;
+      --rule:#2b2724; --rule-soft:#201d1a;
+      --accent:#8fb2d6; --shu:#e08063;
+      --paper:var(--bg); --paper-2:var(--surface-2); --card:var(--surface); --ai:var(--accent);
       --serif:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;
       --sans:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+      color-scheme:dark;
     }
     *{box-sizing:border-box;}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
          line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;}
-    a{color:var(--ink);text-decoration:none;}
-    a:hover{color:var(--ai);}
-    h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:.01em;line-height:1.42;}
-    .eyebrow{font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--ink-3);
-             text-transform:uppercase;font-family:var(--sans);}
+    a{color:var(--ink);text-decoration:none;} a:hover{color:var(--accent);}
+    h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:.01em;line-height:1.45;}
+    .frame{padding:0 32px;}
+    .meta{font-size:11px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;}
+    .meta em{font-style:normal;color:var(--ink-2);}
+    .muted{color:var(--ink-2);} .dim{color:var(--ink-3);}
     .rule{height:1px;background:var(--rule);border:0;margin:0;}
-    .muted{color:var(--ink-2);}
-    .dim{color:var(--ink-3);}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-         background:var(--ink);color:var(--paper);padding:13px 26px;border-radius:2px;
-         font-weight:700;font-size:14px;letter-spacing:.04em;min-height:44px;font-family:var(--sans);}
-    .btn-ai{background:var(--ai);}
-    .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
-    .kicker{display:inline-block;font-size:11px;letter-spacing:.16em;font-weight:700;
-            color:var(--ai);text-transform:uppercase;}
-    .avatar{width:26px;height:26px;border-radius:50%;background:var(--paper-2);
-            border:1px solid var(--rule);flex-shrink:0;}
-    .byline{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-2);}
-    .sec-head{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;
-              border-bottom:2px solid var(--ink);margin-bottom:26px;}
-    .sec-title{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+         background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:2px;
+         font-weight:700;font-size:13px;letter-spacing:.04em;font-family:var(--sans);}
+    .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--rule);font-weight:500;}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--rule);font-weight:500;}
+    .sec{border-top:1px solid var(--rule);padding:26px 0 22px;display:flex;align-items:flex-start;gap:16px;}
+    .sec-title{font-family:var(--serif);font-size:20px;font-weight:700;}
+    .sec-sub{font-size:13px;color:var(--ink-2);display:block;margin-top:2px;}
+    .sec-arrow{margin-left:auto;color:var(--ink-2);font-size:17px;line-height:1;}
+    .sec-head{display:flex;align-items:baseline;gap:16px;padding:22px 0 18px;
+              border-top:1px solid var(--rule);margin-bottom:22px;}
     .sec-note{font-size:13px;color:var(--ink-2);margin-left:auto;}
-    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;}
+    .thumb{background:var(--surface);border:1px solid var(--rule);overflow:hidden;}
+    .cover{border:1px solid var(--rule);background:var(--surface);aspect-ratio:16/10;
+           display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden;}
+    .card{border:1px solid var(--rule);background:var(--surface);padding:22px;}
+    .eyebrow{font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--ink-3);text-transform:uppercase;}
+    .kicker{display:inline-block;font-size:11px;letter-spacing:.14em;font-weight:700;
+            color:var(--accent);text-transform:uppercase;}
+    .avatar{width:22px;height:22px;border-radius:50%;background:var(--surface-2);
+            border:1px solid var(--rule);flex-shrink:0;}
+    .byline{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;}
     .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
     .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;}
-    .cover{border:1px solid var(--rule);background:var(--card);aspect-ratio:16/10;
-           display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden;}
-    .bar{height:7px;background:var(--ai);}
+    .bar{height:7px;background:var(--accent);}
   </style>
 </head><body>
-<div>
-  <header style="border-bottom:1px solid var(--rule);background:var(--paper);">
-    <div style="display:flex;align-items:center;gap:34px;padding:22px 56px;">
-      <a class="serif" style="font-size:19px;font-weight:800;letter-spacing:.06em;margin-right:10px;">daikanyama capital</a>
-      <nav style="display:flex;gap:26px;align-items:center;"><a style="font-size:13.5px;color:var(--ink-2);">制作ログ</a><a style="font-size:13.5px;color:var(--ink-2);">定点観測</a><a style="font-size:13.5px;color:var(--ink-2);">実践</a><a style="font-size:13.5px;color:var(--ink-2);">批評</a><a style="font-size:13.5px;color:var(--ink-2);">つくっているもの</a></nav>
-      <div style="margin-left:auto;display:flex;gap:16px;align-items:center;">
-        <a class="dim" style="font-size:12.5px;letter-spacing:.08em;">EN</a>
-        <a class="muted" style="font-size:13px;">ログイン</a>
-        <span class="btn" style="padding:10px 20px;min-height:40px;font-size:13px;">購読する</span>
+<div style="position:relative;">
+  <header style="padding:16px 0 0;">
+    <div class="frame" style="display:flex;align-items:center;gap:18px;">
+      <span style="display:inline-block;width:20px;height:14px;border-top:1.4px solid var(--ink);border-bottom:1.4px solid var(--ink);position:relative;"></span>
+      <span style="display:inline-block;width:15px;height:15px;border:1.4px solid var(--ink);border-radius:50%;"></span>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:16px;">
+        <span class="muted" style="font-size:13px;">サインイン</span>
+        <span class="btn">購読する</span>
       </div>
+    </div>
+    <div class="frame" style="display:flex;align-items:center;gap:32px;padding-top:26px;">
+      <span class="rule" style="flex:1;"></span>
+      <span class="serif" style="font-size:42px;font-weight:500;letter-spacing:.16em;line-height:1;white-space:nowrap;">daikanyama</span>
+      <span class="rule" style="flex:1;"></span>
     </div>
   </header>
 
-  <section style="padding:52px 56px 48px;">
-    <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center;">
+  <section class="frame" style="padding-top:32px;">
+    <div style="border:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);">
+      <div style="padding:36px 38px;">
+        <h1 style="margin:0 0 13px;font-size:30px;line-height:1.5;text-wrap:pretty;">[今期のアンカー企画の見出し]</h1>
+        <p class="muted" style="margin:0 0 24px;font-size:13.5px;line-height:1.85;max-width:52ch;">
+          [その企画がどういうものか、1〜2文で。参考媒体ではここに年次カンファレンスが入っている]</p>
+        <div style="display:flex;gap:11px;flex-wrap:wrap;">
+          <span class="btn-outline" style="padding:9px 16px;font-size:12.5px;border-radius:2px;">[主たる導線] ↗</span>
+          <span class="btn-outline" style="padding:9px 16px;font-size:12.5px;border-radius:2px;">[副たる導線] ↗</span>
+        </div>
+      </div>
+      <div style="position:relative;background:var(--surface);border-left:1px solid var(--rule);min-height:210px;">
+        <div class="meta" style="position:absolute;left:18px;bottom:16px;line-height:1.7;">[日付]<br>[時間]<br>[場所]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame" style="padding-top:32px;">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:32px;">
+      <div style="display:flex;flex-direction:column;gap:32px;"><article style="display:flex;flex-direction:column;gap:11px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:34px;color:var(--ink-2);line-height:1;">08.19</span></div><div class="meta">2026-08-19 <em>IN 実践</em></div>
+      <h3 style="margin:0;font-size:18px;">毎週の図を、データとラベルだけから焼き直す手順</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:11px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;gap:6px;padding:12%;"><div style="height:100%;flex:1;background:var(--accent);"></div><div style="height:72%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:58%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:44%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:33%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:26%;flex:1;background:rgba(143,178,214,.34);"></div></div><div class="meta">2026-08-18 <em>IN 定点観測</em></div>
+      <h3 style="margin:0;font-size:18px;">AI ツールの実質単価が上がった順 TOP10（2026 Q3）</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article></div>
+      <div style="border-left:1px solid var(--rule);border-right:1px solid var(--rule);padding:0 32px;"><article style="display:flex;flex-direction:column;gap:14px;text-align:center;">
+    <div class="thumb" style="aspect-ratio:4/3;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:46px;color:var(--ink-2);line-height:1;">08.21</span></div>
+    <div class="meta">2026-08-21</div>
+    <h2 style="margin:0;font-size:32px;line-height:1.42;">今週の制作ログ — 承認フローを入れて、自動化を一段やめた</h2>
+    <p class="muted" style="margin:0 auto;font-size:14.5px;line-height:1.9;max-width:42ch;">
+      生成した投稿が承認なしで外に出ない設計にした。Instagram のブラウザ自動化はやめた話も。</p>
+    <div class="byline" style="justify-content:center;"><span class="avatar"></span>[編集長の名前]</div>
+  </article></div>
       <div>
-        <h1 style="margin:0 0 16px;font-size:48px;line-height:1.3;text-wrap:pretty;">[今期のアンカー企画の見出し]</h1>
-        <p class="muted" style="margin:0 0 26px;font-size:17px;line-height:1.85;max-width:46ch;">[その企画がどういうものか、1〜2文で。参考媒体では年次カンファレンスがここに入っている]</p>
-        <div style="display:flex;gap:13px;flex-wrap:wrap;"><span class="btn">[主たる導線]</span><span class="btn btn-ghost">[副たる導線]</span></div>
-        <p class="dim" style="margin:18px 0 0;font-size:12.5px;letter-spacing:.04em;">[日付] | [時間] | [場所]</p>
+        <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:6px;">
+          <span style="font-size:14px;font-weight:700;">最近のエッセイ</span><span class="sec-arrow">→</span>
+        </div>
+        <div style="display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;
+      padding:16px 0;border-top:1px solid var(--rule-soft);align-items:start;">
+      <div class="thumb" style="aspect-ratio:1/1;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:20px;color:var(--ink-2);line-height:1;">08.14</span></div>
+      <div><div class="serif" style="font-size:15px;font-weight:500;line-height:1.55;">投稿 API のない面のために、実行体をもう一つ立てた</div>
+      <div class="byline"><span class="avatar" style="width:18px;height:18px;"></span>[編集長の名前]</div></div>
+    </div><div style="display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;
+      padding:16px 0;border-top:1px solid var(--rule-soft);align-items:start;">
+      <div class="thumb" style="aspect-ratio:1/1;display:flex;align-items:flex-end;gap:6px;padding:12%;"><div style="height:100%;flex:1;background:var(--accent);"></div><div style="height:66%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:52%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:40%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:30%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:22%;flex:1;background:rgba(143,178,214,.34);"></div></div>
+      <div><div class="serif" style="font-size:15px;font-weight:500;line-height:1.55;">同じタスクを10本のエージェントに流して、成功率を測った</div>
+      <div class="byline"><span class="avatar" style="width:18px;height:18px;"></span>[書き手の名前]</div></div>
+    </div><div style="display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;
+      padding:16px 0;border-top:1px solid var(--rule-soft);align-items:start;">
+      <div class="thumb" style="aspect-ratio:1/1;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:20px;color:var(--ink-2);line-height:1;">08.07</span></div>
+      <div><div class="serif" style="font-size:15px;font-weight:500;line-height:1.55;">毎週の記事を、書かずに出す仕組みを作った</div>
+      <div class="byline"><span class="avatar" style="width:18px;height:18px;"></span>[編集長の名前]</div></div>
+    </div><div style="display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;
+      padding:16px 0;border-top:1px solid var(--rule-soft);align-items:start;">
+      <div class="thumb" style="aspect-ratio:1/1;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:20px;color:var(--ink-2);line-height:1;">07.31</span></div>
+      <div><div class="serif" style="font-size:15px;font-weight:500;line-height:1.55;">使われていないアプリを1本畳んだ</div>
+      <div class="byline"><span class="avatar" style="width:18px;height:18px;"></span>[編集長の名前]</div></div>
+    </div>
       </div>
-      <div style="border:1px solid var(--rule);background:var(--paper-2);aspect-ratio:4/3;"></div>
     </div>
   </section>
 
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">最新</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;"><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ink);line-height:1;">38</div>
-      <div class="eyebrow" style="font-size:10px;">+38 登録 / +4 転換</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">制作ログ</span><span class="dim" style="font-size:12px;">8月21日</span>
+  <section class="frame" style="padding-top:48px;">
+    <div class="sec"><span><span class="sec-title">つくっているもの</span><span class="sec-sub">私たちの道具を試してください。</span></span><span class="sec-arrow">→</span></div>
+    <div class="grid3" style="padding-bottom:32px;">
+  <div style="border:1px solid var(--rule);background:var(--surface);padding:22px;display:flex;
+    flex-direction:column;gap:10px;min-height:160px;">
+    <div style="width:30px;height:30px;border:1px solid var(--rule);border-radius:3px;"></div>
+    <div class="serif" style="font-size:17px;font-weight:700;">[プロダクト 1]</div>
+    <p class="muted" style="margin:0;font-size:12.5px;flex-grow:1;">[何をする道具か、1文で]</p>
+    <span class="dim" style="font-size:12px;">→</span>
+  </div>
+  <div style="border:1px solid var(--rule);background:var(--surface);padding:22px;display:flex;
+    flex-direction:column;gap:10px;min-height:160px;">
+    <div style="width:30px;height:30px;border:1px solid var(--rule);border-radius:3px;"></div>
+    <div class="serif" style="font-size:17px;font-weight:700;">[プロダクト 2]</div>
+    <p class="muted" style="margin:0;font-size:12.5px;flex-grow:1;">[何をする道具か、1文で]</p>
+    <span class="dim" style="font-size:12px;">→</span>
+  </div>
+  <div style="border:1px solid var(--rule);background:var(--surface);padding:22px;display:flex;
+    flex-direction:column;gap:10px;min-height:160px;">
+    <div style="width:30px;height:30px;border:1px solid var(--rule);border-radius:3px;"></div>
+    <div class="serif" style="font-size:17px;font-weight:700;">[プロダクト 3]</div>
+    <p class="muted" style="margin:0;font-size:12.5px;flex-grow:1;">[何をする道具か、1文で]</p>
+    <span class="dim" style="font-size:12px;">→</span>
+  </div>
+  <div style="border:1px solid var(--rule);background:var(--surface);padding:22px;display:flex;
+    flex-direction:column;gap:10px;min-height:160px;">
+    <div style="width:30px;height:30px;border:1px solid var(--rule);border-radius:3px;"></div>
+    <div class="serif" style="font-size:17px;font-weight:700;">[プロダクト 4]</div>
+    <p class="muted" style="margin:0;font-size:12.5px;flex-grow:1;">[何をする道具か、1文で]</p>
+    <span class="dim" style="font-size:12px;">→</span>
+  </div>
+  <div style="border:1px solid var(--rule);background:var(--surface);padding:22px;display:flex;
+    flex-direction:column;gap:10px;min-height:160px;">
+    <div style="width:30px;height:30px;border:1px solid var(--rule);border-radius:3px;"></div>
+    <div class="serif" style="font-size:17px;font-weight:700;">[プロダクト 5]</div>
+    <p class="muted" style="margin:0;font-size:12.5px;flex-grow:1;">[何をする道具か、1文で]</p>
+    <span class="dim" style="font-size:12px;">→</span>
+  </div>
+  <div style="border:1px solid var(--rule);background:var(--surface);padding:22px;display:flex;
+    flex-direction:column;gap:10px;min-height:160px;">
+    <div style="width:30px;height:30px;border:1px solid var(--rule);border-radius:3px;"></div>
+    <div class="serif" style="font-size:17px;font-weight:700;">[プロダクト 6]</div>
+    <p class="muted" style="margin:0;font-size:12.5px;flex-grow:1;">[何をする道具か、1文で]</p>
+    <span class="dim" style="font-size:12px;">→</span>
+  </div></div>
+    <div style="border:1px solid var(--rule);padding:22px 26px;display:flex;gap:24px;
+      align-items:center;flex-wrap:wrap;margin-bottom:48px;">
+      <div style="flex:1;min-width:320px;">
+        <div class="serif" style="font-size:17px;font-weight:700;margin-bottom:4px;">近く増えます</div>
+        <p class="muted" style="margin:0;font-size:12.5px;">次のアプリは制作ログで先に出しています。公開前に触りたい方はベータに登録してください。</p>
       </div>
-      <h3 style="margin:0;font-size:19px;">承認フローを入れて、自動化を一段やめた週</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">生成した投稿が承認なしで外に出ない設計にした。やめた自動化の話も。</p>
-      <div class="byline"><span class="avatar"></span><span>[編集長]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ai);line-height:1;">07</div>
-      <div class="eyebrow" style="font-size:10px;">手順 07</div>
+      <span class="btn-outline" style="padding:9px 16px;font-size:12.5px;border-radius:2px;">ベータに登録する</span>
     </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">実践</span><span class="dim" style="font-size:12px;">8月19日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">毎週の図を、データとラベルだけから焼き直す</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">PNG を保存しない。言語違いの図が無料で増える。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--paper-2);">
-      <div style="display:flex;align-items:flex-end;gap:7px;height:74%;"><div style="height:100%;width:11px;background:var(--ai);"></div><div style="height:74%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:59%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:45%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:34%;width:11px;background:rgba(36,64,92,.42);"></div></div>
-      <div class="eyebrow" style="margin-top:10px;font-size:10px;">Q3 / 30 tools</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">定点観測</span><span class="dim" style="font-size:12px;">8月18日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">AI ツールの実質単価が上がった順 TOP10</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">月額表示の据え置きは値下げを意味しない。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article></div></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">最新のエッセイ</span></div><p class="dim" style="margin:0;font-size:13.5px;">批評の連載から5本。tags / column: essay の記事がここに入ります。</p></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><a class="sec-title">つくっているもの</a><span class="sec-note">アプリは無料。メンバーは全部の Pro 機能が使える</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;">
-  <div style="border:1px solid var(--rule);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:11px;min-height:176px;">
-    <div style="width:32px;height:32px;border:1px solid var(--ink);border-radius:3px;"></div>
-    <div class="serif" style="font-size:18px;font-weight:700;">[プロダクト 1]</div>
-    <p class="muted" style="margin:0;font-size:13px;flex-grow:1;">[何をする道具か、1文で]</p>
-    <a style="font-size:12.5px;font-weight:700;border-bottom:1px solid var(--ink);align-self:flex-start;">使ってみる</a>
-  </div>
-  <div style="border:1px solid var(--rule);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:11px;min-height:176px;">
-    <div style="width:32px;height:32px;border:1px solid var(--ink);border-radius:3px;"></div>
-    <div class="serif" style="font-size:18px;font-weight:700;">[プロダクト 2]</div>
-    <p class="muted" style="margin:0;font-size:13px;flex-grow:1;">[何をする道具か、1文で]</p>
-    <a style="font-size:12.5px;font-weight:700;border-bottom:1px solid var(--ink);align-self:flex-start;">使ってみる</a>
-  </div>
-  <div style="border:1px solid var(--rule);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:11px;min-height:176px;">
-    <div style="width:32px;height:32px;border:1px solid var(--ink);border-radius:3px;"></div>
-    <div class="serif" style="font-size:18px;font-weight:700;">[プロダクト 3]</div>
-    <p class="muted" style="margin:0;font-size:13px;flex-grow:1;">[何をする道具か、1文で]</p>
-    <a style="font-size:12.5px;font-weight:700;border-bottom:1px solid var(--ink);align-self:flex-start;">使ってみる</a>
-  </div>
-  <div style="border:1px solid var(--rule);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:11px;min-height:176px;">
-    <div style="width:32px;height:32px;border:1px solid var(--ink);border-radius:3px;"></div>
-    <div class="serif" style="font-size:18px;font-weight:700;">[プロダクト 4]</div>
-    <p class="muted" style="margin:0;font-size:13px;flex-grow:1;">[何をする道具か、1文で]</p>
-    <a style="font-size:12.5px;font-weight:700;border-bottom:1px solid var(--ink);align-self:flex-start;">使ってみる</a>
-  </div>
-  <div style="border:1px solid var(--rule);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:11px;min-height:176px;">
-    <div style="width:32px;height:32px;border:1px solid var(--ink);border-radius:3px;"></div>
-    <div class="serif" style="font-size:18px;font-weight:700;">[プロダクト 5]</div>
-    <p class="muted" style="margin:0;font-size:13px;flex-grow:1;">[何をする道具か、1文で]</p>
-    <a style="font-size:12.5px;font-weight:700;border-bottom:1px solid var(--ink);align-self:flex-start;">使ってみる</a>
-  </div>
-  <div style="border:1px solid var(--rule);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:11px;min-height:176px;">
-    <div style="width:32px;height:32px;border:1px solid var(--ink);border-radius:3px;"></div>
-    <div class="serif" style="font-size:18px;font-weight:700;">[プロダクト 6]</div>
-    <p class="muted" style="margin:0;font-size:13px;flex-grow:1;">[何をする道具か、1文で]</p>
-    <a style="font-size:12.5px;font-weight:700;border-bottom:1px solid var(--ink);align-self:flex-start;">使ってみる</a>
-  </div></div></section>
 
-  <section style="padding:0 56px 54px;">
-    <div style="border:1px dashed var(--rule);padding:26px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;">
-      <div style="flex:1;min-width:360px;">
-        <div class="serif" style="font-size:19px;font-weight:700;margin-bottom:5px;">近く増えます</div>
-        <p class="muted" style="margin:0;font-size:13.5px;">次のアプリは制作ログで先に出しています。公開前に触りたい方はベータに登録してください。</p>
-      </div>
-      <span class="btn btn-ghost">ベータに登録する</span>
-    </div>
-  </section>
+    <div class="sec"><span><span class="sec-title">スタジオ</span></span><span class="sec-arrow">→</span></div>
+    <p class="dim" style="margin:0 0 40px;font-size:13px;">実装の知見。tags に studio を付けた記事がここに入ります。</p>
 
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">スタジオ</span></div><p class="dim" style="margin:0;font-size:13.5px;">実装の知見。tags に studio を付けた記事がここに入ります。</p></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">定点観測</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;"><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--paper-2);">
-      <div style="display:flex;align-items:flex-end;gap:7px;height:74%;"><div style="height:100%;width:11px;background:var(--ai);"></div><div style="height:74%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:59%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:45%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:34%;width:11px;background:rgba(36,64,92,.42);"></div></div>
-      <div class="eyebrow" style="margin-top:10px;font-size:10px;">Q3 / 30 tools</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">定点観測</span><span class="dim" style="font-size:12px;">8月18日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">AI ツールの実質単価が上がった順 TOP10</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">月額表示の据え置きは値下げを意味しない。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--paper-2);">
-      <div style="display:flex;align-items:flex-end;gap:7px;height:74%;"><div style="height:88%;width:11px;background:var(--ai);"></div><div style="height:62%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:58%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:40%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:29%;width:11px;background:rgba(36,64,92,.42);"></div></div>
-      <div class="eyebrow" style="margin-top:10px;font-size:10px;">成功率</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">定点観測</span><span class="dim" style="font-size:12px;">8月11日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">同じタスクを10本のエージェントに流した</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">毎週実際に流している仕事で測る。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--paper-2);">
-      <div style="display:flex;align-items:flex-end;gap:7px;height:74%;"><div style="height:70%;width:11px;background:var(--ai);"></div><div style="height:66%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:52%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:38%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:22%;width:11px;background:rgba(36,64,92,.42);"></div></div>
-      <div class="eyebrow" style="margin-top:10px;font-size:10px;">12ヶ月の生存</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">定点観測</span><span class="dim" style="font-size:12px;">8月4日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">1年で消えた、値上げしたプロダクト</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">去年並んでいた30本のうち何本が残ったか。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--paper-2);">
-      <div style="display:flex;align-items:flex-end;gap:7px;height:74%;"><div style="height:95%;width:11px;background:var(--ai);"></div><div style="height:55%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:50%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:44%;width:11px;background:rgba(36,64,92,.42);"></div><div style="height:31%;width:11px;background:rgba(36,64,92,.42);"></div></div>
-      <div class="eyebrow" style="margin-top:10px;font-size:10px;">モデル切替</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">定点観測</span><span class="dim" style="font-size:12px;">7月28日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">既定モデルが黙って変わったツール</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">出力の差分から拾う。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article></div></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">実践</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;"><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ai);line-height:1;">07</div>
-      <div class="eyebrow" style="font-size:10px;">手順 07</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">実践</span><span class="dim" style="font-size:12px;">8月19日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">毎週の図を、データとラベルだけから焼き直す</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">PNG を保存しない。言語違いの図が無料で増える。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ai);line-height:1;">06</div>
-      <div class="eyebrow" style="font-size:10px;">手順 06</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">実践</span><span class="dim" style="font-size:12px;">8月5日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">承認を1タップに減らす</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">生成物を溜めて、スマホから一度だけ触る。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ai);line-height:1;">05</div>
-      <div class="eyebrow" style="font-size:10px;">手順 05</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">実践</span><span class="dim" style="font-size:12px;">7月22日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">ブラウザ自動化を使ってよい場所</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">分かれ目は規約ではなく効果だった。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ai);line-height:1;">04</div>
-      <div class="eyebrow" style="font-size:10px;">手順 04</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">実践</span><span class="dim" style="font-size:12px;">7月8日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">権限を一箇所に集める</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">課金基盤を権限の真実源にしない最小構成。</p>
-      <div class="byline"><span class="avatar"></span><span>[書き手]</span></div>
-    </article></div></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">作り方の話</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;"><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ink);line-height:1;">38</div>
-      <div class="eyebrow" style="font-size:10px;">+38 登録 / +4 転換</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">制作ログ</span><span class="dim" style="font-size:12px;">8月21日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">承認フローを入れて、自動化を一段やめた週</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">生成した投稿が承認なしで外に出ない設計にした。やめた自動化の話も。</p>
-      <div class="byline"><span class="avatar"></span><span>[編集長]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ink);line-height:1;">2</div>
-      <div class="eyebrow" style="font-size:10px;">2つの実行体</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">制作ログ</span><span class="dim" style="font-size:12px;">8月14日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">投稿 API のない面のために、実行体をもう一つ立てた</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">note と Substack だけは別の場所で動かすことにした理由。</p>
-      <div class="byline"><span class="avatar"></span><span>[編集長]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ink);line-height:1;">¥0</div>
-      <div class="eyebrow" style="font-size:10px;">原価ゼロの床</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">制作ログ</span><span class="dim" style="font-size:12px;">8月7日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">毎週の記事を、書かずに出す仕組みを作った</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">数字の解釈だけは人が書く。そこを自動化した瞬間に価値が消える。</p>
-      <div class="byline"><span class="avatar"></span><span>[編集長]</span></div>
-    </article><article style="display:flex;flex-direction:column;gap:11px;">
-      <div class="cover" style="background:var(--card);justify-content:space-between;">
-      <div class="serif" style="font-size:38px;color:var(--ink);line-height:1;">−1</div>
-      <div class="eyebrow" style="font-size:10px;">1本畳んだ</div>
-    </div>
-      <div style="display:flex;align-items:baseline;gap:12px;">
-        <span class="kicker">制作ログ</span><span class="dim" style="font-size:12px;">7月31日</span>
-      </div>
-      <h3 style="margin:0;font-size:19px;">使われていないアプリを1本畳んだ</h3>
-      <p class="muted" style="margin:0;font-size:13.5px;line-height:1.75;">束の本数は減らさない。後継を先に用意してから畳む。</p>
-      <div class="byline"><span class="avatar"></span><span>[編集長]</span></div>
-    </article></div></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">書くことの話</span></div><p class="dim" style="margin:0;font-size:13.5px;">書くことについての記事。tags に writing を付けるとここに入ります。</p></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><span class="sec-title">連載から</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start;">
-    <div style="border:1px solid var(--rule);background:var(--card);padding:24px;">
-      <span class="avatar" style="width:56px;height:56px;"></span>
-      <div class="serif" style="font-size:19px;font-weight:700;margin-top:12px;">[編集長の名前]</div>
-      <p class="muted" style="margin:8px 0 0;font-size:13.5px;">[肩書きと、何を書く人か]</p>
+    <div class="sec"><span><span class="sec-title">定点観測</span></span><span class="sec-arrow">→</span></div>
+    <div class="grid4" style="padding-bottom:48px;"><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;gap:6px;padding:12%;"><div style="height:100%;flex:1;background:var(--accent);"></div><div style="height:72%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:58%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:44%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:33%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:26%;flex:1;background:rgba(143,178,214,.34);"></div></div><div class="meta">2026-08-18 <em>IN 定点観測</em></div>
+      <h3 style="margin:0;font-size:16px;">AI ツールの実質単価が上がった順 TOP10</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;gap:6px;padding:12%;"><div style="height:88%;flex:1;background:var(--accent);"></div><div style="height:62%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:58%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:40%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:29%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:22%;flex:1;background:rgba(143,178,214,.34);"></div></div><div class="meta">2026-08-11 <em>IN 定点観測</em></div>
+      <h3 style="margin:0;font-size:16px;">同じタスクを10本のエージェントに流した</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;gap:6px;padding:12%;"><div style="height:70%;flex:1;background:var(--accent);"></div><div style="height:66%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:52%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:38%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:22%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:18%;flex:1;background:rgba(143,178,214,.34);"></div></div><div class="meta">2026-08-04 <em>IN 定点観測</em></div>
+      <h3 style="margin:0;font-size:16px;">1年で消えた、値上げしたプロダクト</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;gap:6px;padding:12%;"><div style="height:95%;flex:1;background:var(--accent);"></div><div style="height:55%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:50%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:44%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:31%;flex:1;background:rgba(143,178,214,.34);"></div><div style="height:25%;flex:1;background:rgba(143,178,214,.34);"></div></div><div class="meta">2026-07-28 <em>IN 定点観測</em></div>
+      <h3 style="margin:0;font-size:16px;">既定モデルが黙って変わったツール</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article></div>
+
+    <div class="sec"><span><span class="sec-title">実践</span></span><span class="sec-arrow">→</span></div>
+    <div class="grid4" style="padding-bottom:48px;"><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">08.19</span></div><div class="meta">2026-08-19 <em>IN 実践</em></div>
+      <h3 style="margin:0;font-size:16px;">毎週の図を、データとラベルだけから焼き直す</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">08.05</span></div><div class="meta">2026-08-05 <em>IN 実践</em></div>
+      <h3 style="margin:0;font-size:16px;">承認を1タップに減らす</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">07.22</span></div><div class="meta">2026-07-22 <em>IN 実践</em></div>
+      <h3 style="margin:0;font-size:16px;">ブラウザ自動化を使ってよい場所</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">07.08</span></div><div class="meta">2026-07-08 <em>IN 実践</em></div>
+      <h3 style="margin:0;font-size:16px;">権限を一箇所に集める</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[書き手の名前]</div>
+    </article></div>
+
+    <div class="sec"><span><span class="sec-title">作り方の話</span></span><span class="sec-arrow">→</span></div>
+    <div class="grid4" style="padding-bottom:48px;"><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">08.21</span></div><div class="meta">2026-08-21 <em>IN 制作ログ</em></div>
+      <h3 style="margin:0;font-size:16px;">承認フローを入れて、自動化を一段やめた週</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[編集長の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">08.14</span></div><div class="meta">2026-08-14 <em>IN 制作ログ</em></div>
+      <h3 style="margin:0;font-size:16px;">投稿 API のない面のために、実行体をもう一つ立てた</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[編集長の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">08.07</span></div><div class="meta">2026-08-07 <em>IN 制作ログ</em></div>
+      <h3 style="margin:0;font-size:16px;">毎週の記事を、書かずに出す仕組みを作った</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[編集長の名前]</div>
+    </article><article style="display:flex;flex-direction:column;gap:9px;">
+      <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;"><span class="serif" style="font-size:28px;color:var(--ink-2);line-height:1;">07.31</span></div><div class="meta">2026-07-31 <em>IN 制作ログ</em></div>
+      <h3 style="margin:0;font-size:16px;">使われていないアプリを1本畳んだ</h3>
+      <div class="byline"><span class="avatar" style="width:22px;height:22px;"></span>[編集長の名前]</div>
+    </article></div>
+
+    <div class="sec"><span><span class="sec-title">書くことの話</span></span><span class="sec-arrow">→</span></div>
+    <p class="dim" style="margin:0 0 40px;font-size:13px;">書くことについての記事。tags に writing を付けるとここに入ります。</p>
+
+    <div class="sec"><span><span class="sec-title">連載から</span></span></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:40px;padding-bottom:44px;">
+    <div>
+      <span class="avatar" style="width:52px;height:52px;"></span>
+      <div class="serif" style="font-size:18px;font-weight:700;margin-top:11px;">[編集長の名前]</div>
+      <p class="muted" style="margin:6px 0 0;font-size:12.5px;">[肩書きと、何を書く人か]</p>
     </div>
     <div style="display:flex;flex-direction:column;">
-      <a style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
-        <span class="dim" style="font-size:12px;width:64px;flex-shrink:0;">8月21日</span>
-        <span class="serif" style="font-size:15.5px;font-weight:500;">承認フローを入れて、自動化を一段やめた週</span></a>
-      <a style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
-        <span class="dim" style="font-size:12px;width:64px;flex-shrink:0;">8月14日</span>
-        <span class="serif" style="font-size:15.5px;font-weight:500;">投稿 API のない面のために、実行体をもう一つ立てた</span></a>
-      <a style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
-        <span class="dim" style="font-size:12px;width:64px;flex-shrink:0;">8月7日</span>
-        <span class="serif" style="font-size:15.5px;font-weight:500;">毎週の記事を、書かずに出す仕組みを作った</span></a>
-      <a style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
-        <span class="dim" style="font-size:12px;width:64px;flex-shrink:0;">7月31日</span>
-        <span class="serif" style="font-size:15.5px;font-weight:500;">使われていないアプリを1本畳んだ</span></a>
-      <a style="font-size:13px;font-weight:700;margin-top:16px;border-bottom:1px solid var(--ink);align-self:flex-start;">[編集長の名前] の記事をもっと読む</a>
+      <div style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
+        <span class="dim" style="font-size:11.5px;width:90px;flex-shrink:0;">2026-08-21</span>
+        <span class="serif" style="font-size:15px;font-weight:500;">承認フローを入れて、自動化を一段やめた週</span></div>
+      <div style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
+        <span class="dim" style="font-size:11.5px;width:90px;flex-shrink:0;">2026-08-14</span>
+        <span class="serif" style="font-size:15px;font-weight:500;">投稿 API のない面のために、実行体をもう一つ立てた</span></div>
+      <div style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
+        <span class="dim" style="font-size:11.5px;width:90px;flex-shrink:0;">2026-08-07</span>
+        <span class="serif" style="font-size:15px;font-weight:500;">毎週の記事を、書かずに出す仕組みを作った</span></div>
+      <div style="display:flex;gap:18px;padding:13px 0;border-top:1px solid var(--rule-soft);">
+        <span class="dim" style="font-size:11.5px;width:90px;flex-shrink:0;">2026-07-31</span>
+        <span class="serif" style="font-size:15px;font-weight:500;">使われていないアプリを1本畳んだ</span></div>
     </div>
-  </div></section>
-  <section style="padding:0 56px 54px;"><div class="sec-head"><a class="sec-title">ポッドキャスト</a><span class="sec-note">作っている人と、作り方の話をします。毎週。</span></div><div style="display:flex;gap:18px;margin-bottom:20px;" class="dim"><span style="font-size:12.5px;border-bottom:1px solid var(--rule);">YouTube</span><span style="font-size:12.5px;border-bottom:1px solid var(--rule);">Spotify</span><span style="font-size:12.5px;border-bottom:1px solid var(--rule);">Apple Podcasts</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;">
+  </div>
+
+    <div class="sec"><span><span class="sec-title">ポッドキャスト</span><span class="sec-sub">作っている人と、作り方の話をします。毎週。</span></span><span class="sec-arrow">→</span></div>
+    <div style="display:flex;gap:18px;padding-bottom:20px;" class="dim">
+      <span style="font-size:12px;">YouTube</span><span style="font-size:12px;">Spotify</span><span style="font-size:12px;">Apple Podcasts</span>
+    </div>
+    <div class="grid3" style="padding-bottom:48px;">
   <article style="display:flex;flex-direction:column;gap:10px;">
-    <div class="cover" style="background:var(--paper-2);"><div class="serif" style="font-size:26px;">第 3 回</div></div>
+    <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;">
+      <span class="serif" style="font-size:26px;color:var(--ink-2);">第 3 回</span></div>
     <h3 style="margin:0;font-size:16px;">[ゲスト名]と、作りながら考えることについて</h3>
   </article>
   <article style="display:flex;flex-direction:column;gap:10px;">
-    <div class="cover" style="background:var(--paper-2);"><div class="serif" style="font-size:26px;">第 2 回</div></div>
+    <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;">
+      <span class="serif" style="font-size:26px;color:var(--ink-2);">第 2 回</span></div>
     <h3 style="margin:0;font-size:16px;">[ゲスト名]と、やめた自動化の話</h3>
   </article>
   <article style="display:flex;flex-direction:column;gap:10px;">
-    <div class="cover" style="background:var(--paper-2);"><div class="serif" style="font-size:26px;">第 1 回</div></div>
+    <div class="thumb" style="aspect-ratio:16/10;display:flex;align-items:flex-end;padding:8%;">
+      <span class="serif" style="font-size:26px;color:var(--ink-2);">第 1 回</span></div>
     <h3 style="margin:0;font-size:16px;">[ゲスト名]と、毎週出し続ける仕組み</h3>
-  </article></div></section>
+  </article></div>
 
-  <section style="background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:52px 56px;">
-    <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center;">
+    <div style="border-top:1px solid var(--rule);padding:48px 0;display:grid;
+      grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center;">
       <div>
-        <h2 style="margin:0 0 14px;font-size:30px;line-height:1.4;">AI の導入計画を立てるのをやめて、動かすところから始める。</h2>
-        <p class="muted" style="margin:0 0 22px;font-size:15px;max-width:44ch;">私たちが自分たちのために作った仕組みを、そのまま持ち込みます。研修と、最初の1本の実装まで。</p>
+        <h2 style="margin:0 0 13px;font-size:29px;line-height:1.45;">AI の導入計画を立てるのをやめて、動かすところから始める。</h2>
+        <p class="muted" style="margin:0 0 22px;font-size:14px;max-width:44ch;">私たちが自分たちのために作った仕組みを、そのまま持ち込みます。研修と、最初の1本の実装まで。</p>
         <span class="btn">詳しく見る</span>
       </div>
-      <div style="border:1px solid var(--rule);background:var(--card);aspect-ratio:4/3;"></div>
+      <div style="border:1px solid var(--rule);background:var(--surface);aspect-ratio:4/3;"></div>
     </div>
   </section>
 
@@ -351,5 +319,13 @@
       <span style="font-size:11.5px;">定点観測の数字は、測定時点・分母・提携関係を必ず併記しています。</span>
     </div>
   </footer>
+  <aside style="position:absolute;right:32px;bottom:32px;width:300px;
+    border:1px solid var(--rule);background:var(--surface);padding:16px 18px;">
+    <div class="meta" style="margin-bottom:10px;">できることを一通り</div>
+    <div style="display:flex;flex-direction:column;"><span class="muted" style="font-size:12.5px;padding:6px 0;border-top:1px solid var(--rule-soft);">記事を読む</span><span class="muted" style="font-size:12.5px;padding:6px 0;border-top:1px solid var(--rule-soft);">購読者限定のコミュニティに参加する</span><span class="muted" style="font-size:12.5px;padding:6px 0;border-top:1px solid var(--rule-soft);">ポッドキャストを聴く</span><span class="muted" style="font-size:12.5px;padding:6px 0;border-top:1px solid var(--rule-soft);">[プロダクト 1] を使う</span><span class="muted" style="font-size:12.5px;padding:6px 0;border-top:1px solid var(--rule-soft);">[プロダクト 2] を使う</span><span class="muted" style="font-size:12.5px;padding:6px 0;border-top:1px solid var(--rule-soft);">チームを作る</span>
+    </div>
+    <span class="btn-outline" style="display:flex;justify-content:center;margin-top:12px;
+      padding:9px;font-size:12.5px;border-radius:2px;">無料アカウントを作る →</span>
+  </aside>
 </div>
 </body></html>
