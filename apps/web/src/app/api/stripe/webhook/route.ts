@@ -1,15 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import { hasSupabase, serviceClient } from "@dkc/db";
-import { PLAN_DEFINITIONS, planFromPriceMetadata } from "@dkc/entitlements";
+import { planFromPriceMetadata } from "@dkc/entitlements";
+import { mapStripeStatus, writeEntitlement } from "@/lib/billing";
+import { stripe } from "@/lib/stripe";
 import { track } from "@/lib/analytics";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Stripe は「課金の履歴」であって「権限」ではない。
- * webhook で entitlements テーブルに書き写し、以後アプリは entitlements だけを見る。
- */
+/** Stripe の顧客 ID から会員を引く */
+async function userIdForCustomer(customerId: string): Promise<string | null> {
+  if (!hasSupabase) return null;
+  const { data } = await serviceClient()
+    .from("customers").select("user_id").eq("stripe_customer_id", customerId).maybeSingle();
+  return data?.user_id ?? null;
+}
+
 export async function POST(request: NextRequest) {
   const secret = process.env.STRIPE_SECRET_KEY;
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -17,67 +23,99 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "stripe not configured" }, { status: 501 });
   }
 
-  const stripe = new Stripe(secret);
   const signature = request.headers.get("stripe-signature") ?? "";
   const payload = await request.text();
 
   let event: Stripe.Event;
   try {
-    event = await stripe.webhooks.constructEventAsync(payload, signature, webhookSecret);
+    event = await stripe().webhooks.constructEventAsync(payload, signature, webhookSecret);
   } catch (err) {
     return NextResponse.json({ error: `invalid signature: ${String(err)}` }, { status: 400 });
   }
 
   switch (event.type) {
+    // 決済完了。ここで初めて顧客と会員が紐づく
+    case "checkout.session.completed": {
+      const s = event.data.object;
+      const userId = s.client_reference_id;
+      if (userId && s.customer && hasSupabase) {
+        await serviceClient().from("customers")
+          .upsert({ user_id: userId, stripe_customer_id: String(s.customer) });
+      }
+      break;
+    }
+
     case "customer.subscription.created":
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
       const sub = event.data.object;
+      const userId =
+        (sub.metadata?.user_id as string | undefined) ?? (await userIdForCustomer(String(sub.customer)));
+      if (!userId) break;
+
       const item = sub.items.data[0];
       const plan = planFromPriceMetadata(item?.price.metadata ?? sub.metadata);
-
-      // 支払い失敗で即座に権限を切らない。past_due は features を維持する。
-      const status =
-        sub.status === "active" || sub.status === "trialing" ? "active"
-        : sub.status === "past_due" || sub.status === "unpaid" ? "past_due"
-        : sub.status === "paused" ? "paused"
-        : "canceled";
-
+      const status = mapStripeStatus(sub.status);
       const effectivePlan = status === "canceled" ? "free" : plan;
-      const def = PLAN_DEFINITIONS[effectivePlan];
       const periodEnd = item?.current_period_end;
 
-      if (hasSupabase) {
-        const { data: customer } = await serviceClient()
-          .from("customers")
-          .select("user_id")
-          .eq("stripe_customer_id", String(sub.customer))
-          .maybeSingle();
-
-        if (customer) {
-          await serviceClient().from("entitlements").upsert({
-            user_id: customer.user_id,
-            plan: effectivePlan,
-            status,
-            features: def.features,
-            current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
-            updated_at: new Date().toISOString(),
-          });
-        }
-      }
+      await writeEntitlement({
+        userId,
+        actor: "stripe",
+        action: event.type.replace("customer.subscription.", ""),
+        plan: effectivePlan,
+        status,
+        source: "stripe",
+        currentPeriodEnd: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
+        cancelAtPeriodEnd: Boolean(sub.cancel_at_period_end),
+        pausedUntil: sub.pause_collection?.resumes_at
+          ? new Date(sub.pause_collection.resumes_at * 1000).toISOString()
+          : null,
+        stripeSubscriptionId: sub.id,
+        detail: { stripe_status: sub.status },
+      });
 
       await track({
         name: event.type === "customer.subscription.deleted" ? "churn" : "subscribe",
+        userId,
         props: { plan: effectivePlan, status },
       });
       break;
     }
 
-    case "invoice.payment_failed":
-      // 3回リトライ + 7日の猶予は Stripe の Smart Retries 側で設定する。
-      // ここでは記録だけして権限は触らない。
-      console.warn("[stripe] payment failed", event.id);
+    // 支払い失敗。権限はここでは触らない（past_due のまま features を維持する）。
+    // 実際の再試行と猶予は Stripe の Smart Retries 側で設定する。
+    case "invoice.payment_failed": {
+      const invoice = event.data.object;
+      const userId = await userIdForCustomer(String(invoice.customer));
+      if (userId && hasSupabase) {
+        const db = serviceClient();
+        const { data: existing } = await db.from("dunning")
+          .select("attempts").eq("user_id", userId).maybeSingle();
+        await db.from("dunning").upsert({
+          user_id: userId,
+          attempts: (existing?.attempts ?? 0) + 1,
+          last_invoice: invoice.id,
+          resolved_at: null,
+        });
+        await db.from("entitlement_audit").insert({
+          user_id: userId, actor: "stripe", action: "payment_failed",
+          detail: { invoice: invoice.id },
+        });
+      }
       break;
+    }
+
+    case "invoice.paid": {
+      const invoice = event.data.object;
+      const userId = await userIdForCustomer(String(invoice.customer));
+      if (userId && hasSupabase) {
+        await serviceClient().from("dunning")
+          .update({ resolved_at: new Date().toISOString() })
+          .eq("user_id", userId).is("resolved_at", null);
+      }
+      break;
+    }
   }
 
   return NextResponse.json({ received: true });

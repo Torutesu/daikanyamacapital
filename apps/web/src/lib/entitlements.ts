@@ -1,8 +1,9 @@
 import { hasSupabase, serviceClient } from "@dkc/db";
 import {
-  ANONYMOUS, PLAN_DEFINITIONS, buildEntitlement, type Entitlement, type Plan,
+  ANONYMOUS, PLAN_DEFINITIONS, buildEntitlement, type Entitlement,
 } from "@dkc/entitlements";
-import { devPlanOverride, getSession, type Session } from "./session";
+import { readBillingState } from "./billing";
+import { getSession, type Session } from "./session";
 
 /**
  * 権限の解決はこの1関数だけ。
@@ -13,17 +14,16 @@ export async function currentEntitlement(session?: Session): Promise<Entitlement
   if (!s) return ANONYMOUS;
 
   if (!hasSupabase) {
-    const plan: Plan = (await devPlanOverride()) ?? "free";
-    const def = PLAN_DEFINITIONS[plan];
+    // 開発時は課金状態のスタブから組む。一時停止や解約予定の見え方もここで再現される
+    const billing = await readBillingState(s.userId);
+    const def = PLAN_DEFINITIONS[billing.plan];
     return {
       userId: s.userId,
-      plan,
-      status: "active",
+      plan: billing.plan,
+      status: billing.status,
       features: def.features,
-      quotas: Object.fromEntries(
-        Object.entries(def.quotas).map(([k, v]) => [k, { ...v, used: 0 }]),
-      ),
-      expiresAt: null,
+      quotas: Object.fromEntries(Object.entries(def.quotas).map(([k, v]) => [k, { ...v, used: 0 }])),
+      expiresAt: billing.currentPeriodEnd,
       cacheTtl: 60,
     };
   }

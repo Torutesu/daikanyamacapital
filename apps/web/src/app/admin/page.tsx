@@ -31,7 +31,10 @@ export default async function AdminPage() {
 
   return (
     <main className="wrap wrap-wide">
-      <h1>投稿キュー</h1>
+      <div style={{ display: "flex", alignItems: "baseline", gap: "1.2rem" }}>
+        <h1 style={{ margin: 0 }}>投稿キュー</h1>
+        <a href="/admin/members" className="muted" style={{ fontSize: ".82rem" }}>会員管理へ</a>
+      </div>
       <p className="muted">
         承認待ち <strong>{pending}</strong> 件。承認するまで、どの経路からも外には出ません。
       </p>

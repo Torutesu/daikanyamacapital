@@ -28,9 +28,19 @@ export const ANONYMOUS: Entitlement = {
  */
 const GRACE_STATUSES: EntitlementStatus[] = ["active", "past_due"];
 
-export function isEntitled(ent: Entitlement, feature: Feature): boolean {
-  if (!GRACE_STATUSES.includes(ent.status)) return false;
-  return ent.features.includes(feature);
+/**
+ * 権限の判定。
+ *
+ * 一時停止と解約予定は「すでに払った期間の終わりまで」使える。
+ *   - 払った分を取り上げないため（解約した瞬間に締め出すと苦情になる）
+ *   - かつ、停止中もずっと読めてしまうと「毎年3ヶ月止める」が最適解になり、
+ *     9ヶ月分の支払いで12ヶ月ぶん読めてしまうため
+ * この2つを同時に満たす線が、期間末での失効。
+ */
+export function isEntitled(ent: Entitlement, feature: Feature, now = Date.now()): boolean {
+  if (!ent.features.includes(feature)) return false;
+  if (GRACE_STATUSES.includes(ent.status)) return true;
+  return Boolean(ent.expiresAt && now < Date.parse(ent.expiresAt));
 }
 
 export function remainingQuota(ent: Entitlement, key: string): number {

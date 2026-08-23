@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 import { hasSupabase } from "@dkc/db";
-import type { Plan } from "@dkc/entitlements";
 
 export type Session = { userId: string; email: string } | null;
 
@@ -15,7 +14,10 @@ export type Session = { userId: string; email: string } | null;
 export async function getSession(): Promise<Session> {
   if (!hasSupabase) {
     const jar = await cookies();
-    return jar.get("dkc_dev_plan") ? { userId: "dev-user", email: "dev@example.com" } : null;
+    // 開発時は課金スタブか旧 cookie のどちらかがあればログイン扱いにする
+    return jar.get("dkc_dev_billing") || jar.get("dkc_dev_plan")
+      ? { userId: "dev-user", email: "dev@example.com" }
+      : null;
   }
 
   const jar = await cookies();
@@ -30,16 +32,6 @@ export async function getSession(): Promise<Session> {
   const { data, error } = await supabase.auth.getUser(token);
   if (error || !data.user) return null;
   return { userId: data.user.id, email: data.user.email ?? "" };
-}
-
-/** 開発用: cookie で見たいプランを切り替える */
-export async function devPlanOverride(): Promise<Plan | null> {
-  if (hasSupabase) return null;
-  const jar = await cookies();
-  const raw = jar.get("dkc_dev_plan")?.value;
-  return (["free", "member", "all_access", "team"] as const).includes(raw as Plan)
-    ? (raw as Plan)
-    : null;
 }
 
 export async function isAdmin(session: Session): Promise<boolean> {
