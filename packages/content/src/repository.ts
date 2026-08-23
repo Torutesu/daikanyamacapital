@@ -1,0 +1,93 @@
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import matter from "gray-matter";
+import { DEFAULT_LOCALE, FrontmatterSchema, LOCALES, type Article, type Locale } from "./schema";
+
+/**
+ * 記事は Git 上の MDX が真実源。
+ *
+ * このモジュールの向こう側（ファイルシステム）を web から直接触らせないのが唯一の設計上の約束。
+ * 後から「フロントから触れる管理画面」を足すときは、書き込み側をここに実装して
+ * GitHub API 経由で同じ MDX を更新すればよい。読み出し側は一切変わらない。
+ */
+
+const CONTENT_ROOT = process.env.CONTENT_ROOT ?? join(process.cwd(), "..", "..", "content");
+
+function localeDir(locale: Locale) {
+  return join(CONTENT_ROOT, locale, "articles");
+}
+
+function estimateReadingMinutes(body: string, locale: Locale): number {
+  // 日本語は文字数、英語は語数で見る
+  const size = locale === "ja" ? body.replace(/\s/g, "").length : body.split(/\s+/).length;
+  const perMinute = locale === "ja" ? 600 : 250;
+  return Math.max(1, Math.round(size / perMinute));
+}
+
+async function parse(locale: Locale, file: string): Promise<Article | null> {
+  const raw = await readFile(join(localeDir(locale), file), "utf8");
+  const { data, content } = matter(raw);
+  const parsed = FrontmatterSchema.safeParse(data);
+  if (!parsed.success) {
+    console.warn(`[content] invalid frontmatter: ${locale}/${file}`, parsed.error.issues);
+    return null;
+  }
+  return {
+    ...parsed.data,
+    slug: file.replace(/\.mdx?$/, ""),
+    locale,
+    body: content.trim(),
+    readingMinutes: estimateReadingMinutes(content, locale),
+  };
+}
+
+export async function listArticles(locale: Locale): Promise<Article[]> {
+  let files: string[];
+  try {
+    files = (await readdir(localeDir(locale))).filter((f) => /\.mdx?$/.test(f));
+  } catch {
+    return [];
+  }
+  const articles = (await Promise.all(files.map((f) => parse(locale, f)))).filter(
+    (a): a is Article => a !== null,
+  );
+  return articles.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+export async function getArticle(locale: Locale, slug: string): Promise<Article | null> {
+  for (const ext of ["mdx", "md"]) {
+    try {
+      return await parse(locale, `${slug}.${ext}`);
+    } catch {
+      /* 次の拡張子を試す */
+    }
+  }
+  return null;
+}
+
+/** 同じ group を持つ他言語版。hreflang の出力に使う */
+export async function findTranslations(
+  group: string,
+): Promise<{ locale: Locale; slug: string }[]> {
+  const out: { locale: Locale; slug: string }[] = [];
+  for (const locale of LOCALES) {
+    for (const article of await listArticles(locale)) {
+      if (article.group === group) out.push({ locale, slug: article.slug });
+    }
+  }
+  return out;
+}
+
+/**
+ * ペイウォール。要約と冒頭は必ずタダで配る（00-thesis.md 5）。
+ * 浅く広くかけると拡散が止まり、獲得が死ぬ。
+ */
+export function previewOf(article: Article, ratio = 0.3): string {
+  const paragraphs = article.body.split(/\n{2,}/);
+  const take = Math.max(2, Math.ceil(paragraphs.length * ratio));
+  return paragraphs.slice(0, take).join("\n\n");
+}
+
+export function resolveLocale(input: string | undefined): Locale {
+  return (LOCALES as readonly string[]).includes(input ?? "") ? (input as Locale) : DEFAULT_LOCALE;
+}

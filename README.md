@@ -25,6 +25,17 @@ Every（every.to）が「メディア → アプリ」の順で作った束を�
 | 04 | [economics.md](docs/04-economics.md) | ファネル数値モデルと KPI（MRR 逆算） |
 | 05 | [architecture.md](docs/05-architecture.md) | 技術アーキテクチャ（Entitlement 基盤が心臓） |
 | 06 | [roadmap.md](docs/06-roadmap.md) | 0→90日 / 12ヶ月ロードマップとリスク |
+| 07 | [implementation.md](docs/07-implementation.md) | **実装**: サイト構造・スタック・投稿基盤・課金・解析 |
+
+## 動かす
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000 → /ja
+```
+
+env を1つも設定しなくても起動する（Supabase / Stripe / X はそれぞれスタブに落ちる）。
+コードの構成と運営の仕様は [docs/07-implementation.md](docs/07-implementation.md)。
 
 ## 3つの設計方針
 

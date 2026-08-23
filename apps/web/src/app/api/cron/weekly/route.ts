@@ -1,0 +1,88 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { NextResponse, type NextRequest } from "next/server";
+import { renderRankingSet } from "@dkc/charts";
+import { hasSupabase, serviceClient } from "@dkc/db";
+import { repurpose } from "@dkc/social";
+import { campaignId, getWeeklyDataset } from "@/lib/weekly";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+function authorized(request: NextRequest): boolean {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return process.env.NODE_ENV !== "production";
+  return request.headers.get("authorization") === `Bearer ${secret}`;
+}
+
+/**
+ * 週次パイプライン（05-architecture.md 6）。
+ *   データ抽出 → 図の生成（比率 × 言語） → 下書き生成 → 人のレビュー → 配信
+ *
+ * ここで作るのは status='draft' まで。人が管理画面で確認して queued にした時だけ配信される。
+ * 数字を人が見ないまま外に出る経路は作らない。
+ */
+export async function GET(request: NextRequest) {
+  if (!authorized(request)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+  const now = new Date();
+  const campaign = campaignId(now);
+  const data = await getWeeklyDataset(campaign);
+
+  // 図は「データ＋言語別ラベル」から毎回生成する。PNG を焼き込まない。
+  const media: { aspect: string; url: string }[] = [];
+  for (const locale of ["ja", "en"] as const) {
+    const set = renderRankingSet({
+      title: data.title[locale],
+      subtitle: data.subtitle[locale],
+      source: data.source,
+      rows: data.items,
+      unit: data.unit,
+      locale,
+    });
+    for (const { aspect, svg } of set) {
+      const name = `${data.slug}-${locale}-${aspect.replace(":", "x")}.svg`;
+      const url = await storeAsset(name, svg);
+      if (locale === "ja") media.push({ aspect, url });
+    }
+  }
+
+  const drafts = repurpose({
+    articleSlug: data.slug,
+    title: data.title,
+    summary: data.summary,
+    items: data.items,
+    unit: data.unit,
+    url: {
+      ja: `https://daikanyamacapital.com/ja/articles/${data.slug}`,
+      en: `https://daikanyamacapital.com/en/articles/${data.slug}`,
+    },
+    media,
+    weekOf: now,
+    campaign,
+  });
+
+  if (hasSupabase) {
+    await serviceClient().from("social_posts").insert(drafts);
+  } else {
+    console.info(`[weekly] ${drafts.length} drafts generated (Supabase 未設定のため保存はスキップ)`);
+  }
+
+  return NextResponse.json({ campaign, charts: media.length * 2, drafts: drafts.length });
+}
+
+/** Supabase Storage があればそちら、無ければ public/generated に落とす */
+async function storeAsset(name: string, svg: string): Promise<string> {
+  if (hasSupabase) {
+    const { error } = await serviceClient()
+      .storage.from("charts")
+      .upload(name, new Blob([svg], { type: "image/svg+xml" }), { upsert: true });
+    if (error) console.warn("[weekly] upload failed", error.message);
+    const { data } = serviceClient().storage.from("charts").getPublicUrl(name);
+    return data.publicUrl;
+  }
+  const dir = join(process.cwd(), "public", "generated");
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, name), svg, "utf8");
+  return `/generated/${name}`;
+}
