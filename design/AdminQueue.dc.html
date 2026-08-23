@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root{--surface:#fcfcfb;--surface-2:#f4f3f0;--ink:#0b0b0b;--ink-2:#52514e;--line:#e6e5e1;--accent:#2a78d6;--accent-deep:#0d366b;}
+    body{margin:0;background:var(--surface);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;}
+    a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent-deep);}
+    .nav{display:flex;gap:24px;align-items:center;padding:18px 48px;border-bottom:1px solid var(--line);font-size:14px;}
+    .brand{font-weight:700;margin-right:auto;font-size:15px;letter-spacing:.01em;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;min-height:44px;}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+    .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface-2);}
+    .muted{color:var(--ink-2);}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700;}
+    .tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+    td{padding:12px;border-top:1px solid var(--line);vertical-align:top;}
+  </style>
+</helmet>
+<div style="display:flex;flex-direction:column;">
+  <div class="nav"><span class="brand">daikanyama capital</span><span class="muted">管理</span></div>
+  <div style="padding:36px 40px;">
+    <h1 style="margin:0 0 6px;font-size:26px;font-weight:700;">投稿キュー</h1>
+    <p class="muted" style="margin:0 0 20px;">承認待ち <strong style="color:var(--ink);">7</strong> 件。承認するまで、どの経路からも外には出ません。</p>
+    <div style="display:flex;gap:12px;margin-bottom:24px;">
+      <span class="btn">まとめて承認（7 件）</span>
+      <span class="btn btn-ghost">図をまとめてダウンロード</span>
+    </div>
+    <div style="overflow-x:auto;border:1px solid var(--line);border-radius:12px;">
+      <table style="border-collapse:collapse;width:100%;font-size:14px;">
+        <thead><tr style="background:var(--surface-2);">
+          <th style="text-align:left;padding:12px;">予定</th><th style="text-align:left;padding:12px;">面</th>
+          <th style="text-align:left;padding:12px;">言語</th><th style="text-align:left;padding:12px;">種類</th>
+          <th style="text-align:left;padding:12px;">投稿方法</th><th style="text-align:left;padding:12px;">状態</th>
+          <th style="text-align:left;padding:12px;">本文</th><th style="text-align:left;padding:12px;">操作</th>
+        </tr></thead>
+        <tbody><tr>
+      <td style="white-space:nowrap;">8/25 07:00</td>
+      <td style="font-weight:600;">newsletter</td><td>ja</td><td class="muted">watch</td>
+      <td class="muted" style="font-size:13px;">手動</td>
+      <td><span class="tag" style="background:var(--accent);color:#fff;white-space:nowrap;">承認待ち</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">AI ツールの実質単価が上がった順 TOP10 …</td>
+      <td><div style="display:flex;gap:8px;"><span class="btn" style="padding:7px 14px;font-size:13px;min-height:0;">承認</span><span class="btn btn-ghost" style="padding:7px 14px;font-size:13px;min-height:0;color:var(--ink-2);border-color:var(--line);">見送る</span></div></td>
+    </tr><tr>
+      <td style="white-space:nowrap;">8/25 08:00</td>
+      <td style="font-weight:600;">x</td><td>ja</td><td class="muted">thread</td>
+      <td class="muted" style="font-size:13px;">自動</td>
+      <td><span class="tag" style="background:var(--accent);color:#fff;white-space:nowrap;">承認待ち</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">AI ツールの実質単価が上がった順 TOP10／上位5件は…</td>
+      <td><div style="display:flex;gap:8px;"><span class="btn" style="padding:7px 14px;font-size:13px;min-height:0;">承認</span><span class="btn btn-ghost" style="padding:7px 14px;font-size:13px;min-height:0;color:var(--ink-2);border-color:var(--line);">見送る</span></div></td>
+    </tr><tr>
+      <td style="white-space:nowrap;">8/25 12:15</td>
+      <td style="font-weight:600;">x</td><td>ja</td><td class="muted">chart-1</td>
+      <td class="muted" style="font-size:13px;">自動</td>
+      <td><span class="tag" style="background:var(--line);color:var(--ink-2);white-space:nowrap;">承認済み</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">Tool A（エージェント）：+42.0% …</td>
+      <td><div style="display:flex;gap:8px;"><span class="muted" style="font-size:13px;">—</span></div></td>
+    </tr><tr>
+      <td style="white-space:nowrap;">8/26 10:00</td>
+      <td style="font-weight:600;">note</td><td>ja</td><td class="muted">repost</td>
+      <td class="muted" style="font-size:13px;">手動 → 自動投稿</td>
+      <td><span class="tag" style="background:var(--accent);color:#fff;white-space:nowrap;">承認待ち</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">AI ツールの実質単価が上がった順 TOP10 …</td>
+      <td><div style="display:flex;gap:8px;"><span class="btn" style="padding:7px 14px;font-size:13px;min-height:0;">承認</span><span class="btn btn-ghost" style="padding:7px 14px;font-size:13px;min-height:0;color:var(--ink-2);border-color:var(--line);">見送る</span></div></td>
+    </tr><tr>
+      <td style="white-space:nowrap;">8/26 19:00</td>
+      <td style="font-weight:600;">instagram</td><td>ja</td><td class="muted">carousel</td>
+      <td class="muted" style="font-size:13px;">手動（審査中）</td>
+      <td><span class="tag" style="background:var(--accent);color:#fff;white-space:nowrap;">承認待ち</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">表紙で TOP10、1位だけ伏せる …</td>
+      <td><div style="display:flex;gap:8px;"><span class="btn" style="padding:7px 14px;font-size:13px;min-height:0;">承認</span><span class="btn btn-ghost" style="padding:7px 14px;font-size:13px;min-height:0;color:var(--ink-2);border-color:var(--line);">見送る</span></div></td>
+    </tr><tr>
+      <td style="white-space:nowrap;">8/27 19:00</td>
+      <td style="font-weight:600;">tiktok</td><td>ja</td><td class="muted">short-a</td>
+      <td class="muted" style="font-size:13px;">手動（承認待ち）</td>
+      <td><span class="tag" style="background:var(--accent);color:#fff;white-space:nowrap;">承認待ち</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">［台本 / 想定尺 30秒］0.0-2.0s [hook] …</td>
+      <td><div style="display:flex;gap:8px;"><span class="btn" style="padding:7px 14px;font-size:13px;min-height:0;">承認</span><span class="btn btn-ghost" style="padding:7px 14px;font-size:13px;min-height:0;color:var(--ink-2);border-color:var(--line);">見送る</span></div></td>
+    </tr><tr>
+      <td style="white-space:nowrap;">8/28 08:00</td>
+      <td style="font-weight:600;">newsletter</td><td>ja</td><td class="muted">buildlog</td>
+      <td class="muted" style="font-size:13px;">手動</td>
+      <td><span class="tag" style="background:var(--accent);color:#fff;white-space:nowrap;">承認待ち</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">今週の制作ログ／【出したもの】承認フローを入れた …</td>
+      <td><div style="display:flex;gap:8px;"><span class="btn" style="padding:7px 14px;font-size:13px;min-height:0;">承認</span><span class="btn btn-ghost" style="padding:7px 14px;font-size:13px;min-height:0;color:var(--ink-2);border-color:var(--line);">見送る</span></div></td>
+    </tr><tr>
+      <td style="white-space:nowrap;">8/25 21:00</td>
+      <td style="font-weight:600;">substack</td><td>en</td><td class="muted">watch</td>
+      <td class="muted" style="font-size:13px;">手動 → 自動投稿</td>
+      <td><span class="tag" style="background:var(--accent);color:#fff;white-space:nowrap;">承認待ち</span></td>
+      <td class="muted" style="font-size:13px;max-width:280px;">Top 10 AI tools by effective price increase …</td>
+      <td><div style="display:flex;gap:8px;"><span class="btn" style="padding:7px 14px;font-size:13px;min-height:0;">承認</span><span class="btn btn-ghost" style="padding:7px 14px;font-size:13px;min-height:0;color:var(--ink-2);border-color:var(--line);">見送る</span></div></td>
+    </tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

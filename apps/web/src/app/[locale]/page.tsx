@@ -7,16 +7,16 @@ export const dynamic = "force-dynamic";
 
 const COPY = {
   ja: {
-    lead: "不動産・REIT・企業財務のデータから、毎週ひとつ新しい数字を出す。",
-    sub: "記事・アプリ・コミュニティを、ひとつのサブスクにまとめました。",
+    lead: "作りながら書く。毎週、制作ログとAIプロダクトの定点観測を。",
+    sub: "私たちが作っているソフトウェアと、その周りのカルチャー。記事・アプリ・コミュニティをひとつのサブスクに。",
     ctaApp: "無料でアプリを使う",
     ctaSub: "週次データを受け取る",
     latest: "最新の記事",
     price: (jpy: number) => `メンバー 月額 ¥${jpy.toLocaleString("ja-JP")}`,
   },
   en: {
-    lead: "One new number every week, from Japanese real estate and corporate filings.",
-    sub: "Articles, apps and community — in a single subscription.",
+    lead: "We build, then we write. A build log and a running watch on AI products, every week.",
+    sub: "The software we make, and the culture around it. Articles, apps and community in one subscription.",
     ctaApp: "Use the apps for free",
     ctaSub: "Get the weekly data",
     latest: "Latest",

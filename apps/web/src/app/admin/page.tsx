@@ -1,6 +1,6 @@
 import { hasSupabase, serviceClient, type SocialPost } from "@dkc/db";
 import { repurpose, resolveAdapter } from "@dkc/social";
-import { campaignId, getWeeklyDataset } from "@/lib/weekly";
+import { campaignId, getWeeklyWatch } from "@/lib/weekly";
 import { getSession, isAdmin } from "@/lib/session";
 import { CopyButton } from "./copy-button";
 import { approveAll, approvePost, skipPost } from "./actions";
@@ -122,7 +122,7 @@ async function loadQueue(): Promise<SocialPost[]> {
 
   const now = new Date();
   const campaign = campaignId(now);
-  const data = await getWeeklyDataset(campaign);
+  const data = await getWeeklyWatch(campaign);
   return repurpose({
     articleSlug: data.slug,
     title: data.title,

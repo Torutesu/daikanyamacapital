@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root{--surface:#fcfcfb;--surface-2:#f4f3f0;--ink:#0b0b0b;--ink-2:#52514e;--line:#e6e5e1;--accent:#2a78d6;--accent-deep:#0d366b;}
+    body{margin:0;background:var(--surface);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;}
+    a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent-deep);}
+    .nav{display:flex;gap:24px;align-items:center;padding:18px 48px;border-bottom:1px solid var(--line);font-size:14px;}
+    .brand{font-weight:700;margin-right:auto;font-size:15px;letter-spacing:.01em;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;min-height:44px;}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+    .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface-2);}
+    .muted{color:var(--ink-2);}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700;}
+    .tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+  </style>
+</helmet>
+<div style="min-height:100%;background:var(--surface-2);padding:24px 16px;display:flex;flex-direction:column;gap:14px;">
+  <div class="eyebrow" style="padding-left:4px;">通知（Slack / LINE）</div>
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--accent-deep);"></div>
+      <div style="font-weight:700;font-size:14px;">daikanyama capital</div>
+    </div>
+    <div style="font-size:15px;font-weight:700;">今週の投稿 15 件が承認待ちです。</div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="border-left:3px solid var(--line);padding-left:12px;">
+        <div style="font-size:13px;font-weight:600;">8/25 07:00　newsletter / ja / watch</div>
+        <div class="muted" style="font-size:13px;">AI ツールの実質単価が上がった順 TOP10…</div>
+        <div style="margin-top:8px;"><span class="btn" style="padding:9px 16px;font-size:13px;">承認</span></div>
+      </div>
+      <div style="border-left:3px solid var(--line);padding-left:12px;">
+        <div style="font-size:13px;font-weight:600;">8/28 08:00　newsletter / ja / buildlog</div>
+        <div class="muted" style="font-size:13px;">今週の制作ログ／承認フローを入れて、自動化を1段…</div>
+        <div style="margin-top:8px;"><span class="btn" style="padding:9px 16px;font-size:13px;">承認</span></div>
+      </div>
+      <div class="muted" style="font-size:13px;padding-left:12px;">ほか 13 件</div>
+    </div>
+    <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
+      <span class="btn">まとめて承認（15 件）</span>
+      <span class="btn btn-ghost">管理画面を開く</span>
+    </div>
+  </div>
+  <div class="muted" style="font-size:12px;padding:0 4px;">承認リンクは署名付きで72時間で失効する。押された時点で draft → queued になり、予定時刻に投稿される。</div>
+</div>
+</x-dc>
+</body>
+</html>

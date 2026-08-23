@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root{--surface:#fcfcfb;--surface-2:#f4f3f0;--ink:#0b0b0b;--ink-2:#52514e;--line:#e6e5e1;--accent:#2a78d6;--accent-deep:#0d366b;}
+    body{margin:0;background:var(--surface);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;}
+    a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent-deep);}
+    .nav{display:flex;gap:24px;align-items:center;padding:18px 48px;border-bottom:1px solid var(--line);font-size:14px;}
+    .brand{font-weight:700;margin-right:auto;font-size:15px;letter-spacing:.01em;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;min-height:44px;}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+    .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface-2);}
+    .muted{color:var(--ink-2);}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700;}
+    .tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+  </style>
+</helmet>
+<div style="display:flex;flex-direction:column;">
+  <div class="nav">
+    <span class="brand">daikanyama capital</span>
+    <span class="muted">記事</span><span class="muted">プロダクト</span><span class="muted">プラン</span><span class="muted">マイページ</span><span class="muted">English</span>
+  </div>
+
+  <div style="padding:72px 48px 52px;display:flex;flex-direction:column;gap:26px;max-width:920px;">
+    <h1 style="margin:0;font-size:46px;line-height:1.34;letter-spacing:-0.01em;font-weight:700;text-wrap:pretty;">作りながら書く。</h1>
+    <p style="margin:0;font-size:20px;line-height:1.7;max-width:660px;">私たちが実際に作っているソフトウェアと、その周りのカルチャー。<br>毎週2本、必ず届きます。</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;">
+      <span class="btn">無料でアプリを使う</span>
+      <span class="btn btn-ghost">毎週2本を受け取る</span>
+    </div>
+    <p class="muted" style="margin:0;font-size:14px;">選択肢はこの2つだけ。増やすと計測も転換も壊れる。</p>
+  </div>
+
+  <div style="padding:0 48px 60px;">
+    <div class="eyebrow" style="margin-bottom:18px;">毎週必ず届く2本</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;">
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="tag" style="background:var(--accent-deep);color:#fff;">床A</span>
+          <span style="font-weight:700;font-size:18px;">制作ログ</span>
+          <span class="muted" style="font-size:13px;margin-left:auto;">全文無料</span>
+        </div>
+        <div class="muted" style="font-size:14px;">今週出したもの／うまくいかなかったこと／数字。作っている限りネタが尽きない。</div>
+        <div style="border-top:1px solid var(--line);padding-top:12px;font-size:14px;">
+          <div style="font-weight:600;margin-bottom:4px;">今週の制作ログ — 承認フローを入れて、自動化を1段やめた</div>
+          <div class="muted" style="font-size:13px;">ブラウザ自動化を Instagram に広げようとして、やめた。効果がないものにアカウントを賭ける理由がない。</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="tag" style="background:var(--accent);color:#fff;">床B</span>
+          <span style="font-weight:700;font-size:18px;">定点観測</span>
+          <span class="muted" style="font-size:13px;margin-left:auto;">要約は無料</span>
+        </div>
+        <div class="muted" style="font-size:14px;">AI プロダクトの価格・モデル・機能の変化を、同じタスクを流して毎週測る。</div>
+        <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;"><span>1位　Tool A（エージェント）</span><span>+42.0%</span></div>
+            <div style="height:12px;background:var(--accent-deep);border-radius:0 4px 4px 0;width:100%;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;"><span>2位　Tool B（コード補完）</span><span>+31.5%</span></div>
+            <div style="height:12px;background:var(--accent);border-radius:0 4px 4px 0;width:75%;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;"><span>3位　Tool C（検索）</span><span>+24.8%</span></div>
+            <div style="height:12px;background:var(--accent);border-radius:0 4px 4px 0;width:59%;"></div>
+          </div>
+          <div class="muted" style="font-size:13px;border-top:1px dashed var(--line);padding-top:10px;">4位以下・過去4四半期の推移・CSV は会員向け</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:44px 48px;background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="eyebrow" style="margin-bottom:18px;">その上に乗せるもの</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;">
+      <div><div style="font-weight:700;margin-bottom:4px;">実践 — 今週楽になった手順</div><div class="muted" style="font-size:14px;">ワークフロー、プロンプト、ツールの入れ替え。月2本。</div></div>
+      <div><div style="font-weight:700;margin-bottom:4px;">批評 — テクノロジーと人</div><div class="muted" style="font-size:14px;">仕事・思考・美意識がどう変わるか。月1本。</div></div>
+    </div>
+  </div>
+
+  <div style="padding:52px 48px;">
+    <div class="eyebrow" style="margin-bottom:18px;">アプリは無料。会員は全部の Pro 機能が使える</div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;">
+      <div class="card" style="padding:18px;"><div style="font-weight:700;">アプリ 1</div><div class="muted" style="font-size:13px;">[プロダクト名]</div></div>
+      <div class="card" style="padding:18px;"><div style="font-weight:700;">アプリ 2</div><div class="muted" style="font-size:13px;">[プロダクト名]</div></div>
+      <div class="card" style="padding:18px;"><div style="font-weight:700;">アプリ 3</div><div class="muted" style="font-size:13px;">[プロダクト名]</div></div>
+      <div class="card" style="padding:18px;border-style:dashed;"><div class="muted" style="font-weight:700;">四半期に1本ずつ増える</div><div class="muted" style="font-size:13px;">価格は据え置き</div></div>
+    </div>
+  </div>
+
+  <div style="padding:0 48px 60px;">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:22px;font-weight:700;">メンバー 月額 ¥2,480</div>
+        <div class="muted" style="font-size:14px;margin-top:4px;">年払いは ¥24,800（実質2ヶ月ぶん無料）</div>
+      </div>
+      <span class="btn">プランを見る</span>
+    </div>
+  </div>
+
+  <div style="padding:24px 48px 40px;border-top:1px solid var(--line);" class="muted">
+    <div style="font-size:13px;">定点観測の数字は、測定した時点・分母・提携関係を必ず併記しています。</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

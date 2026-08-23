@@ -3,7 +3,7 @@ import "../styles/globals.css";
 
 export const metadata = {
   title: "daikanyama capital",
-  description: "不動産・REIT・企業財務のデータから、毎週ひとつ新しい数字を出す。",
+  description: "作りながら書く。制作ログと、AI プロダクトの定点観測。",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

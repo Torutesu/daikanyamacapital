@@ -58,8 +58,8 @@ export const SEQUENCES: Sequence[] = [
           en: "Welcome — start with this week's number",
         },
         body: {
-          ja: "登録ありがとうございます。\n\n毎週火曜の朝に、不動産・REIT・企業財務のデータから「初めて見る数字」をひとつお送りします。\n\n今週のぶんはこちらです。\n{{latest_article_url}}\n\n読み方の注意（分母・期間・定義）も毎回書いています。数字だけ持ち帰っても構いません。" + SIGNATURE.ja,
-          en: "Thanks for signing up.\n\nEvery Tuesday morning you'll get one number you haven't seen before, pulled from Japanese real estate and corporate filings.\n\nHere's this week's:\n{{latest_article_url}}\n\nWe always spell out the denominator, the period and the definition. Take just the number if that's all you need." + SIGNATURE.en,
+          ja: "登録ありがとうございます。\n\n毎週2本、必ずお送りします。ひとつは私たちが今週作ったものの制作ログ、もうひとつは AI プロダクトの定点観測です。\n\n今週のぶんはこちらです。\n{{latest_article_url}}\n\n読み方の注意（分母・期間・定義）も毎回書いています。数字だけ持ち帰っても構いません。" + SIGNATURE.ja,
+          en: "Thanks for signing up.\n\nTwo emails a week, without fail: what we shipped and what broke, plus our running watch on how AI products actually change.\n\nHere's this week's:\n{{latest_article_url}}\n\nWe always spell out the denominator, the period and the definition. Take just the number if that's all you need." + SIGNATURE.en,
         },
       },
       {
@@ -76,8 +76,8 @@ export const SEQUENCES: Sequence[] = [
         delayHours: 120,
         subject: { ja: "この数字は他では出ていません", en: "You won't find this elsewhere" },
         body: {
-          ja: "先週いちばん読まれた記事です。\n\n{{top_article_url}}\n\nこの数字が出せるのは、鑑定評価・登記・有報を毎週まとめて処理しているからです。同じ形式の記事が毎週届きます。" + SIGNATURE.ja,
-          en: "Last week's most-read piece:\n\n{{top_article_url}}\n\nWe can produce this because we process appraisals, registries and filings every week. The same format lands every Tuesday." + SIGNATURE.en,
+          ja: "先週いちばん読まれた記事です。\n\n{{top_article_url}}\n\n私たちが実際にそのツールを毎週使って作っているから出せる数字です。同じ形式の記事が毎週届きます。" + SIGNATURE.ja,
+          en: "Last week's most-read piece:\n\n{{top_article_url}}\n\nWe can write this because we build with these tools every week. The same format lands every Tuesday." + SIGNATURE.en,
         },
       },
       {

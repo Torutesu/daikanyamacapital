@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root{--surface:#fcfcfb;--surface-2:#f4f3f0;--ink:#0b0b0b;--ink-2:#52514e;--line:#e6e5e1;--accent:#2a78d6;--accent-deep:#0d366b;}
+    body{margin:0;background:var(--surface);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;}
+    a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent-deep);}
+    .nav{display:flex;gap:24px;align-items:center;padding:18px 48px;border-bottom:1px solid var(--line);font-size:14px;}
+    .brand{font-weight:700;margin-right:auto;font-size:15px;letter-spacing:.01em;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;min-height:44px;}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+    .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface-2);}
+    .muted{color:var(--ink-2);}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700;}
+    .tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+  </style>
+</helmet>
+<div style="display:flex;flex-direction:column;">
+  <div class="nav"><span class="brand">daikanyama capital</span><span class="muted">記事</span><span class="muted">プラン</span></div>
+  <div style="padding:48px;">
+    <h1 style="margin:0 0 8px;font-size:30px;font-weight:700;">プラン</h1>
+    <p class="muted" style="margin:0 0 32px;">価格は据え置いたまま、束に入るアプリを四半期に1本ずつ増やします。</p>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch;">
+<div style="border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div class="eyebrow">Free</div>
+      <div><span style="font-size:30px;font-weight:700;">¥0</span><span class="muted" style="font-size:14px;"> / —</span></div>
+      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">制作ログは全文無料</li><li style="margin-bottom:6px;">定点観測の TOP5</li><li style="margin-bottom:6px;">アプリ無料枠（月20回）</li></ul>
+      <span class="btn btn-ghost" style="width:100%;">無料で使う</span>
+    </div><div style="border:2px solid var(--accent);background:var(--surface);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div class="eyebrow">Member</div>
+      <div><span style="font-size:30px;font-weight:700;">¥2,480</span><span class="muted" style="font-size:14px;"> / 月</span></div>
+      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">全記事・全アーカイブ</li><li style="margin-bottom:6px;">定点観測の全順位・時系列・CSV</li><li style="margin-bottom:6px;">全アプリの Pro 機能</li><li style="margin-bottom:6px;">コミュニティ／月2回のライブ</li></ul>
+      <span class="btn" style="width:100%;">登録する</span><div class="muted" style="font-size:12px;margin-top:10px;">年払い ¥24,800（実質2ヶ月無料）</div>
+    </div><div style="border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div class="eyebrow">All Access</div>
+      <div><span style="font-size:30px;font-weight:700;">¥98,000</span><span class="muted" style="font-size:14px;"> / 年</span></div>
+      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">Member の全部</li><li style="margin-bottom:6px;">データ API</li><li style="margin-bottom:6px;">月次オフィスアワー</li><li style="margin-bottom:6px;">Partner Perks 全部</li><li style="margin-bottom:6px;">新アプリ先行アクセス</li></ul>
+      <span class="btn" style="width:100%;">登録する</span><div class="muted" style="font-size:12px;margin-top:10px;">Perks の額面合計 [¥◯◯万円相当]</div>
+    </div><div style="border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div class="eyebrow">Team</div>
+      <div><span style="font-size:30px;font-weight:700;">¥298,000</span><span class="muted" style="font-size:14px;"> / 年 / 5席</span></div>
+      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">All Access の全部</li><li style="margin-bottom:6px;">法人管理コンソール</li><li style="margin-bottom:6px;">請求書払い・稟議用資料</li><li style="margin-bottom:6px;">社内共有権</li></ul>
+      <span class="btn" style="width:100%;">登録する</span>
+    </div>
+    </div>
+    <div class="card" style="margin-top:28px;">
+      <div style="font-weight:700;margin-bottom:6px;">海外の方へ</div>
+      <div class="muted" style="font-size:14px;">定点観測は日英で提供します。制作ログの英語版は要点のみ。コミュニティと批評は当面日本語だけです。英語圏向けは Member $19 / All Access $690。</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

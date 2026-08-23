@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root{--surface:#fcfcfb;--surface-2:#f4f3f0;--ink:#0b0b0b;--ink-2:#52514e;--line:#e6e5e1;--accent:#2a78d6;--accent-deep:#0d366b;}
+    body{margin:0;background:var(--surface);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;}
+    a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent-deep);}
+    .nav{display:flex;gap:24px;align-items:center;padding:18px 48px;border-bottom:1px solid var(--line);font-size:14px;}
+    .brand{font-weight:700;margin-right:auto;font-size:15px;letter-spacing:.01em;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;min-height:44px;}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+    .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface-2);}
+    .muted{color:var(--ink-2);}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700;}
+    .tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+  </style>
+</helmet>
+<div style="display:flex;flex-direction:column;">
+  <div class="nav"><span class="brand">daikanyama capital</span><span class="muted">記事</span><span class="muted">プラン</span></div>
+  <div style="padding:52px 48px 60px;max-width:720px;">
+    <span class="tag" style="background:var(--accent);color:#fff;">定点観測</span>
+    <h1 style="margin:14px 0 10px;font-size:31px;line-height:1.45;font-weight:700;text-wrap:pretty;">AI ツールの実質単価が上がった順 TOP10（2026 Q3）</h1>
+    <div class="muted" style="font-size:14px;margin-bottom:34px;">2026-08-18 · 4 min</div>
+
+    <h2 style="font-size:20px;margin:0 0 12px;">今週の数字</h2>
+    <p style="margin:0 0 18px;">主要な AI ツール30本の公開価格を四半期ごとに記録している。「月額いくらか」ではなく、<strong>同じ作業量を通したときに実際いくら払うことになるか</strong>で並べた。</p>
+    <ol style="margin:0 0 22px;padding-left:22px;">
+      <li>Tool A（エージェント） +42.0%</li><li>Tool B（コード補完） +31.5%</li><li>Tool C（検索） +24.8%</li>
+    </ol>
+    <p style="margin:0 0 8px;">上位3本はいずれも月額表示を据え置いたまま、従量部分の単価か消費レートを上げている。</p>
+
+    <div style="height:110px;background:linear-gradient(to bottom, rgba(252,252,251,0) 0%, rgba(252,252,251,.96) 76%);">
+      <p class="muted" style="margin:0;">分母は「当社が毎週実際に流している作業量」で固定している。使い方が違えば順位は…</p>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;font-size:17px;margin-bottom:8px;">続きと全データはメンバー向けです</div>
+      <div class="muted" style="font-size:14px;margin-bottom:18px;">30本の全順位・過去4四半期の推移・CSV、アプリの Pro 機能、コミュニティが同じ1本のサブスクに入っています。</div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <span class="btn">プランを見る</span>
+        <span class="muted" style="font-size:14px;">月額 ¥2,480 ／ 年払い ¥24,800</span>
+      </div>
+    </div>
+    <div class="muted" style="font-size:13px;margin-top:16px;">※ 制作ログは全文無料。有料にするのは定点観測の全順位・時系列・CSV とコミュニティだけ。</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

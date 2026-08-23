@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { renderRankingSet } from "@dkc/charts";
 import { hasSupabase, serviceClient } from "@dkc/db";
-import { repurpose } from "@dkc/social";
-import { campaignId, getWeeklyDataset } from "@/lib/weekly";
+import { jst, repurpose } from "@dkc/social";
+import { buildLogBody, campaignId, getWeeklyBuildLog, getWeeklyWatch } from "@/lib/weekly";
 import { notifyPendingApproval } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,8 @@ export async function GET(request: NextRequest) {
 
   const now = new Date();
   const campaign = campaignId(now);
-  const data = await getWeeklyDataset(campaign);
+  const data = await getWeeklyWatch(campaign);
+  const log = await getWeeklyBuildLog(campaign);
 
   // 図は「データ＋言語別ラベル」から毎回生成する。PNG を焼き込まない。
   const media: { aspect: string; url: string }[] = [];
@@ -63,19 +64,31 @@ export async function GET(request: NextRequest) {
     campaign,
   });
 
+  // 床A: 制作ログ。ランキングではないので図は付けず、文章の面にだけ流す
+  const logDrafts = (["newsletter", "x", "note"] as const).map((platform, i) => ({
+    article_slug: log.slug,
+    platform,
+    locale: "ja" as const,
+    variant: "buildlog",
+    body: buildLogBody(log, "ja"),
+    media: [],
+    scheduled_at: jst(now, 5, 8 + i).toISOString(),   // 金曜の朝から順に
+    status: "draft" as const,
+  }));
+
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
 
   if (hasSupabase) {
     const { data: inserted } = await serviceClient()
-      .from("social_posts").insert(drafts).select("id, platform, locale, variant, scheduled_at, body");
+      .from("social_posts").insert([...drafts, ...logDrafts]).select("id, platform, locale, variant, scheduled_at, body");
     // 生成しただけでは何も起きない。人が承認して初めて動き出す
     await notifyPendingApproval(baseUrl, inserted ?? []);
   } else {
-    console.info(`[weekly] ${drafts.length} drafts generated (Supabase 未設定のため保存はスキップ)`);
-    await notifyPendingApproval(baseUrl, drafts.map((d, i) => ({ ...d, id: `preview-${i}` })));
+    console.info(`[weekly] ${drafts.length + logDrafts.length} drafts generated (Supabase 未設定のため保存はスキップ)`);
+    await notifyPendingApproval(baseUrl, [...drafts, ...logDrafts].map((d, i) => ({ ...d, id: `preview-${i}` })));
   }
 
-  return NextResponse.json({ campaign, charts: media.length * 2, drafts: drafts.length });
+  return NextResponse.json({ campaign, charts: media.length * 2, drafts: drafts.length + logDrafts.length });
 }
 
 /** Supabase Storage があればそちら、無ければ public/generated に落とす */
