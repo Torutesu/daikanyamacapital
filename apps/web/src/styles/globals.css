@@ -141,3 +141,44 @@ table { border-collapse: collapse; width: 100%; }
   .grid4, .grid3, .grid2 { grid-template-columns: minmax(0, 1fr); }
   .wrap, .wrap-narrow { padding: 0 1.25rem; }
 }
+
+/* ---- 記事面 ---- */
+.article-frame {
+  max-width: 68rem; margin: 0 auto;
+  border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+}
+.article-intro { max-width: 40em; margin: 0 auto; padding: 0 2.5rem; }
+.article-intro p { margin: 0 0 1.5rem; font-size: 1.0625rem; line-height: 2.05; font-family: var(--serif); }
+.article-intro a { color: var(--shu); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 節: 左に見出し・右に本文 */
+.article-section {
+  display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 3rem; padding: 2.6rem 2.5rem; border-top: 1px solid var(--rule);
+}
+.article-section > h2 {
+  margin: 0; font-size: 1.55rem; line-height: 1.5; align-self: start;
+}
+.article-body p { margin: 0 0 1.3rem; font-size: 1rem; line-height: 1.95; font-family: var(--serif); }
+.article-body a { color: var(--shu); text-decoration: underline; text-underline-offset: 3px; }
+.article-body ol, .article-body ul { margin: 0 0 1.3rem; padding-left: 1.3rem; font-family: var(--serif); }
+.article-body li { margin-bottom: .45rem; }
+.article-body blockquote {
+  margin: 1.6rem 0; padding: 0 0 0 1.3rem; border-left: 2px solid var(--shu);
+  font-family: var(--serif); font-size: 1.2rem; line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .article-section { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 2rem 1.25rem; }
+  .article-intro { padding: 0 1.25rem; }
+}
+
+/* 有料の節: 見出しは出し、本文は長さだけ模した棒に置き換える */
+.skeleton-row { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.6rem; }
+.skeleton-bar { height: .72rem; background: var(--surface-2); border-radius: 2px; }
+
+/* 途中に挟むペイウォール */
+.paywall-card {
+  border: 1px solid var(--rule); background: var(--surface); border-radius: 12px;
+  padding: 3.2rem 2rem; margin: 2.5rem 2.5rem; text-align: center;
+}
