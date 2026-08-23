@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import matter from "gray-matter";
+import { COLUMNS, type ColumnKey } from "./columns";
 import { DEFAULT_LOCALE, FrontmatterSchema, LOCALES, type Article, type Locale } from "./schema";
 
 /**
@@ -34,6 +35,8 @@ async function parse(locale: Locale, file: string): Promise<Article | null> {
   }
   return {
     ...parsed.data,
+    // 公開範囲は連載の既定値を引き継ぐ。記事ごとに書かなくてよいようにする
+    access: parsed.data.access ?? COLUMNS[parsed.data.column].defaultAccess,
     slug: file.replace(/\.mdx?$/, ""),
     locale,
     body: content.trim(),
@@ -52,6 +55,10 @@ export async function listArticles(locale: Locale): Promise<Article[]> {
     (a): a is Article => a !== null,
   );
   return articles.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+export async function listByColumn(locale: Locale, column: ColumnKey): Promise<Article[]> {
+  return (await listArticles(locale)).filter((a) => a.column === column);
 }
 
 export async function getArticle(locale: Locale, slug: string): Promise<Article | null> {

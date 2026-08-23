@@ -1,0 +1,20 @@
+---
+title: 投稿 API のない面のために、実行体をもう一つ立てた
+group: second-runtime-2026w33
+publishedAt: "2026-08-14"
+summary: note と Substack だけは別の場所で動かすことにした。その理由と、置き場所の選び方。
+column: buildlog
+author: "[編集長の名前]"
+tags: [制作ログ, 自動化]
+syndication: {}
+---
+
+## 出したもの
+
+投稿 API を持たない面（note と Substack）だけ、ブラウザ自動化で投稿する。
+これは serverless では動かないので、実行体を分けた。
+
+## 判断
+
+「1つの箱に全部入れる」を諦めた。動く場所の制約が違うものを同居させると、
+どちらの制約も満たせない箱ができる。

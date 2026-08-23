@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f7f4ee; --paper-2:#efeae0; --card:#fdfcf9;
+      --ink:#16130f; --ink-2:#57514a; --ink-3:#8a8177;
+      --rule:#ded5c6; --rule-soft:#eae3d6;
+      --ai:#24405c;            /* 藍 — 唯一のアクセント */
+      --shu:#b5442a;           /* 朱 — 強調のみ、多用しない */
+      --serif:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;
+      --sans:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+         line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;}
+    a{color:var(--ink);text-decoration:none;}
+    a:hover{color:var(--ai);}
+    h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:.01em;line-height:1.42;}
+    .eyebrow{font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--ink-3);
+             text-transform:uppercase;font-family:var(--sans);}
+    .rule{height:1px;background:var(--rule);border:0;margin:0;}
+    .muted{color:var(--ink-2);}
+    .dim{color:var(--ink-3);}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+         background:var(--ink);color:var(--paper);padding:13px 26px;border-radius:2px;
+         font-weight:700;font-size:14px;letter-spacing:.04em;min-height:44px;font-family:var(--sans);}
+    .btn-ai{background:var(--ai);}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+    .kicker{display:inline-block;font-size:11px;letter-spacing:.16em;font-weight:700;
+            color:var(--ai);text-transform:uppercase;}
+    .avatar{width:26px;height:26px;border-radius:50%;background:var(--paper-2);
+            border:1px solid var(--rule);flex-shrink:0;}
+    .byline{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-2);}
+    .sec-head{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;
+              border-bottom:2px solid var(--ink);margin-bottom:26px;}
+    .sec-title{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em;}
+    .sec-note{font-size:13px;color:var(--ink-2);margin-left:auto;}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;}
+    .cover{border:1px solid var(--rule);background:var(--card);aspect-ratio:16/10;
+           display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden;}
+    .bar{height:7px;background:var(--ai);}
+  </style>
+</helmet>
+<div style="padding:44px;display:flex;flex-direction:column;gap:22px;height:100%;background:var(--paper);">
+  <div class="eyebrow">別案 B — 数字が主役</div>
+  <div style="border:1px solid var(--rule);padding:30px;flex-grow:1;display:flex;flex-direction:column;gap:22px;background:var(--card);">
+    <div style="display:flex;gap:12px;align-items:baseline;">
+      <span class="serif" style="font-size:66px;font-weight:800;line-height:1;">+42.0%</span>
+      <span class="muted" style="font-size:14px;">今週いちばん値上がりした AI ツールの実質単価</span>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:9px;height:96px;">
+<div style="height:100%;width:26px;background:var(--ai);"></div><div style="height:74%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:59%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:45%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:34%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:29%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:24%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:19%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:14%;width:26px;background:rgba(36,64,92,.35);"></div><div style="height:10%;width:26px;background:rgba(36,64,92,.35);"></div>
+    </div>
+    <hr class="rule">
+    <p class="muted" style="margin:0;font-size:14px;max-width:52ch;">ホームの1画面目を、その週に測った数字そのものにする。読み物より先に測定を見せる型。引用されやすく、書き手の知名度に依存しない。</p>
+    <p class="dim" style="margin:0;font-size:12.5px;">弱点: 制作ログ（＝人と信頼）が後ろに下がるので、コミュニティ課金の根拠が立ちにくい。</p>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

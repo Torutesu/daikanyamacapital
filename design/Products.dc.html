@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f7f4ee; --paper-2:#efeae0; --card:#fdfcf9;
+      --ink:#16130f; --ink-2:#57514a; --ink-3:#8a8177;
+      --rule:#ded5c6; --rule-soft:#eae3d6;
+      --ai:#24405c;            /* 藍 — 唯一のアクセント */
+      --shu:#b5442a;           /* 朱 — 強調のみ、多用しない */
+      --serif:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;
+      --sans:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+         line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;}
+    a{color:var(--ink);text-decoration:none;}
+    a:hover{color:var(--ai);}
+    h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:.01em;line-height:1.42;}
+    .eyebrow{font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--ink-3);
+             text-transform:uppercase;font-family:var(--sans);}
+    .rule{height:1px;background:var(--rule);border:0;margin:0;}
+    .muted{color:var(--ink-2);}
+    .dim{color:var(--ink-3);}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+         background:var(--ink);color:var(--paper);padding:13px 26px;border-radius:2px;
+         font-weight:700;font-size:14px;letter-spacing:.04em;min-height:44px;font-family:var(--sans);}
+    .btn-ai{background:var(--ai);}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+    .kicker{display:inline-block;font-size:11px;letter-spacing:.16em;font-weight:700;
+            color:var(--ai);text-transform:uppercase;}
+    .avatar{width:26px;height:26px;border-radius:50%;background:var(--paper-2);
+            border:1px solid var(--rule);flex-shrink:0;}
+    .byline{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-2);}
+    .sec-head{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;
+              border-bottom:2px solid var(--ink);margin-bottom:26px;}
+    .sec-title{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em;}
+    .sec-note{font-size:13px;color:var(--ink-2);margin-left:auto;}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;}
+    .cover{border:1px solid var(--rule);background:var(--card);aspect-ratio:16/10;
+           display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden;}
+    .bar{height:7px;background:var(--ai);}
+  </style>
+</helmet>
+<div>
+  <header style="border-bottom:1px solid var(--rule);background:var(--paper);">
+    <div style="display:flex;align-items:center;gap:34px;padding:22px 56px;">
+      <a class="serif" style="font-size:19px;font-weight:800;letter-spacing:.06em;margin-right:10px;">daikanyama capital</a>
+      <nav style="display:flex;gap:26px;align-items:center;"><a style="font-size:13.5px;color:var(--ink-2);">制作ログ</a><a style="font-size:13.5px;color:var(--ink-2);">定点観測</a><a style="font-size:13.5px;color:var(--ink-2);">実践</a><a style="font-size:13.5px;color:var(--ink-2);">批評</a><a style="font-size:13.5px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:2px;">つくっているもの</a></nav>
+      <div style="margin-left:auto;display:flex;gap:16px;align-items:center;">
+        <a class="dim" style="font-size:12.5px;letter-spacing:.08em;">EN</a>
+        <a class="muted" style="font-size:13px;">ログイン</a>
+        <span class="btn" style="padding:10px 20px;min-height:40px;font-size:13px;">購読する</span>
+      </div>
+    </div>
+  </header>
+  <section style="padding:56px 56px 0;">
+    <div style="max-width:52ch;margin-bottom:44px;">
+      <h1 style="margin:0 0 16px;font-size:42px;line-height:1.35;">つくっているもの</h1>
+      <p class="muted" style="margin:0;font-size:17px;line-height:1.9;">
+        アプリは全部無料で使えます。メンバーになると上限が外れ、Pro 機能が開きます。
+        束に入るアプリは四半期に1本ずつ増えますが、購読の価格は据え置きます。</p>
+    </div>
+    <div class="grid3" style="gap:26px;">
+    <div style="border:1px solid var(--rule);background:var(--card);padding:32px;display:flex;flex-direction:column;gap:16px;">
+      <div style="width:40px;height:40px;border:1px solid var(--ink);border-radius:3px;"></div>
+      <div class="serif" style="font-size:24px;font-weight:700;">[プロダクト 1]</div>
+      <p class="muted" style="margin:0;font-size:14.5px;line-height:1.85;">日々の仕事をひとつ減らす小さな道具。使い始めるのに設定が要らないことを最優先に作っています。</p>
+      <hr class="rule">
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+        <div style="display:flex;gap:12px;"><span class="dim" style="width:5.5em;flex-shrink:0;">無料</span><span class="muted">月20回まで</span></div>
+        <div style="display:flex;gap:12px;"><span style="width:5.5em;flex-shrink:0;color:var(--ai);font-weight:700;">メンバー</span><span>上限なし・書き出し</span></div>
+      </div>
+      <span class="btn btn-ghost" style="margin-top:4px;">使ってみる</span>
+    </div>
+    <div style="border:1px solid var(--rule);background:var(--card);padding:32px;display:flex;flex-direction:column;gap:16px;">
+      <div style="width:40px;height:40px;border:1px solid var(--ink);border-radius:3px;"></div>
+      <div class="serif" style="font-size:24px;font-weight:700;">[プロダクト 2]</div>
+      <p class="muted" style="margin:0;font-size:14.5px;line-height:1.85;">作り手のための道具。手元の作業に食い込む形で動きます。</p>
+      <hr class="rule">
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+        <div style="display:flex;gap:12px;"><span class="dim" style="width:5.5em;flex-shrink:0;">無料</span><span class="muted">1プロジェクト</span></div>
+        <div style="display:flex;gap:12px;"><span style="width:5.5em;flex-shrink:0;color:var(--ai);font-weight:700;">メンバー</span><span>無制限・API</span></div>
+      </div>
+      <span class="btn btn-ghost" style="margin-top:4px;">使ってみる</span>
+    </div>
+    <div style="border:1px solid var(--rule);background:var(--card);padding:32px;display:flex;flex-direction:column;gap:16px;">
+      <div style="width:40px;height:40px;border:1px solid var(--ink);border-radius:3px;"></div>
+      <div class="serif" style="font-size:24px;font-weight:700;">[プロダクト 3]</div>
+      <p class="muted" style="margin:0;font-size:14.5px;line-height:1.85;">[何をする道具か、1〜2文で]</p>
+      <hr class="rule">
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+        <div style="display:flex;gap:12px;"><span class="dim" style="width:5.5em;flex-shrink:0;">無料</span><span class="muted">[無料枠]</span></div>
+        <div style="display:flex;gap:12px;"><span style="width:5.5em;flex-shrink:0;color:var(--ai);font-weight:700;">メンバー</span><span>[Pro で開くもの]</span></div>
+      </div>
+      <span class="btn btn-ghost" style="margin-top:4px;">使ってみる</span>
+    </div>
+    </div>
+    <div style="border:1px dashed var(--rule);padding:30px;margin:26px 0 56px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;">
+      <div style="flex:1;min-width:340px;">
+        <div class="serif" style="font-size:20px;font-weight:700;margin-bottom:6px;">次のアプリは制作ログで先に見られます</div>
+        <p class="muted" style="margin:0;font-size:14px;">作っている途中を毎週金曜に出しています。All Access のメンバーは公開前に触れます。</p>
+      </div>
+      <span class="btn">制作ログを読む</span>
+    </div>
+  </section>
+  <footer style="border-top:1px solid var(--rule);padding:40px 56px 48px;">
+    <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+      <div style="margin-right:auto;">
+        <div class="serif" style="font-size:16px;font-weight:800;letter-spacing:.06em;">daikanyama capital</div>
+        <p class="dim" style="margin:8px 0 0;font-size:12.5px;">作りながら書く。</p>
+      </div>
+      <div style="display:flex;gap:22px;font-size:12.5px;" class="muted">
+        <a>制作ログ</a><a>定点観測</a><a>実践</a><a>批評</a><a>プロダクト</a><a>プラン</a><a>English</a>
+      </div>
+    </div>
+    <div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--rule-soft);" class="dim">
+      <span style="font-size:11.5px;">定点観測の数字は、測定時点・分母・提携関係を必ず併記しています。</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+</body>
+</html>

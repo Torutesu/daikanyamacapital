@@ -7,53 +7,235 @@
 <body>
 <x-dc>
 <helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root{--surface:#fcfcfb;--surface-2:#f4f3f0;--ink:#0b0b0b;--ink-2:#52514e;--line:#e6e5e1;--accent:#2a78d6;--accent-deep:#0d366b;}
-    body{margin:0;background:var(--surface);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;}
-    a{color:var(--accent);text-decoration:none;} a:hover{color:var(--accent-deep);}
-    .nav{display:flex;gap:24px;align-items:center;padding:18px 48px;border-bottom:1px solid var(--line);font-size:14px;}
-    .brand{font-weight:700;margin-right:auto;font-size:15px;letter-spacing:.01em;}
-    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;min-height:44px;}
-    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);}
-    .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface-2);}
+    :root{
+      --paper:#f7f4ee; --paper-2:#efeae0; --card:#fdfcf9;
+      --ink:#16130f; --ink-2:#57514a; --ink-3:#8a8177;
+      --rule:#ded5c6; --rule-soft:#eae3d6;
+      --ai:#24405c;            /* 藍 — 唯一のアクセント */
+      --shu:#b5442a;           /* 朱 — 強調のみ、多用しない */
+      --serif:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;
+      --sans:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+         line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;}
+    a{color:var(--ink);text-decoration:none;}
+    a:hover{color:var(--ai);}
+    h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:.01em;line-height:1.42;}
+    .eyebrow{font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--ink-3);
+             text-transform:uppercase;font-family:var(--sans);}
+    .rule{height:1px;background:var(--rule);border:0;margin:0;}
     .muted{color:var(--ink-2);}
-    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700;}
-    .tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+    .dim{color:var(--ink-3);}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+         background:var(--ink);color:var(--paper);padding:13px 26px;border-radius:2px;
+         font-weight:700;font-size:14px;letter-spacing:.04em;min-height:44px;font-family:var(--sans);}
+    .btn-ai{background:var(--ai);}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+    .kicker{display:inline-block;font-size:11px;letter-spacing:.16em;font-weight:700;
+            color:var(--ai);text-transform:uppercase;}
+    .avatar{width:26px;height:26px;border-radius:50%;background:var(--paper-2);
+            border:1px solid var(--rule);flex-shrink:0;}
+    .byline{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-2);}
+    .sec-head{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;
+              border-bottom:2px solid var(--ink);margin-bottom:26px;}
+    .sec-title{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em;}
+    .sec-note{font-size:13px;color:var(--ink-2);margin-left:auto;}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;}
+    .cover{border:1px solid var(--rule);background:var(--card);aspect-ratio:16/10;
+           display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden;}
+    .bar{height:7px;background:var(--ai);}
   </style>
 </helmet>
-<div style="display:flex;flex-direction:column;">
-  <div class="nav"><span class="brand">daikanyama capital</span><span class="muted">記事</span><span class="muted">プラン</span></div>
-  <div style="padding:48px;">
-    <h1 style="margin:0 0 8px;font-size:30px;font-weight:700;">プラン</h1>
-    <p class="muted" style="margin:0 0 32px;">価格は据え置いたまま、束に入るアプリを四半期に1本ずつ増やします。</p>
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch;">
-<div style="border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-      <div class="eyebrow">Free</div>
-      <div><span style="font-size:30px;font-weight:700;">¥0</span><span class="muted" style="font-size:14px;"> / —</span></div>
-      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">制作ログは全文無料</li><li style="margin-bottom:6px;">定点観測の TOP5</li><li style="margin-bottom:6px;">アプリ無料枠（月20回）</li></ul>
-      <span class="btn btn-ghost" style="width:100%;">無料で使う</span>
-    </div><div style="border:2px solid var(--accent);background:var(--surface);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-      <div class="eyebrow">Member</div>
-      <div><span style="font-size:30px;font-weight:700;">¥2,480</span><span class="muted" style="font-size:14px;"> / 月</span></div>
-      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">全記事・全アーカイブ</li><li style="margin-bottom:6px;">定点観測の全順位・時系列・CSV</li><li style="margin-bottom:6px;">全アプリの Pro 機能</li><li style="margin-bottom:6px;">コミュニティ／月2回のライブ</li></ul>
-      <span class="btn" style="width:100%;">登録する</span><div class="muted" style="font-size:12px;margin-top:10px;">年払い ¥24,800（実質2ヶ月無料）</div>
-    </div><div style="border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-      <div class="eyebrow">All Access</div>
-      <div><span style="font-size:30px;font-weight:700;">¥98,000</span><span class="muted" style="font-size:14px;"> / 年</span></div>
-      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">Member の全部</li><li style="margin-bottom:6px;">データ API</li><li style="margin-bottom:6px;">月次オフィスアワー</li><li style="margin-bottom:6px;">Partner Perks 全部</li><li style="margin-bottom:6px;">新アプリ先行アクセス</li></ul>
-      <span class="btn" style="width:100%;">登録する</span><div class="muted" style="font-size:12px;margin-top:10px;">Perks の額面合計 [¥◯◯万円相当]</div>
-    </div><div style="border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;">
-      <div class="eyebrow">Team</div>
-      <div><span style="font-size:30px;font-weight:700;">¥298,000</span><span class="muted" style="font-size:14px;"> / 年 / 5席</span></div>
-      <ul class="muted" style="margin:0;padding-left:18px;font-size:14px;flex-grow:1;"><li style="margin-bottom:6px;">All Access の全部</li><li style="margin-bottom:6px;">法人管理コンソール</li><li style="margin-bottom:6px;">請求書払い・稟議用資料</li><li style="margin-bottom:6px;">社内共有権</li></ul>
-      <span class="btn" style="width:100%;">登録する</span>
+<div>
+  <header style="border-bottom:1px solid var(--rule);background:var(--paper);">
+    <div style="display:flex;align-items:center;gap:34px;padding:22px 56px;">
+      <a class="serif" style="font-size:19px;font-weight:800;letter-spacing:.06em;margin-right:10px;">daikanyama capital</a>
+      <nav style="display:flex;gap:26px;align-items:center;"><a style="font-size:13.5px;color:var(--ink-2);">制作ログ</a><a style="font-size:13.5px;color:var(--ink-2);">定点観測</a><a style="font-size:13.5px;color:var(--ink-2);">実践</a><a style="font-size:13.5px;color:var(--ink-2);">批評</a><a style="font-size:13.5px;color:var(--ink-2);">つくっているもの</a></nav>
+      <div style="margin-left:auto;display:flex;gap:16px;align-items:center;">
+        <a class="dim" style="font-size:12.5px;letter-spacing:.08em;">EN</a>
+        <a class="muted" style="font-size:13px;">ログイン</a>
+        <span class="btn" style="padding:10px 20px;min-height:40px;font-size:13px;">購読する</span>
+      </div>
+    </div>
+  </header>
+  <section style="padding:56px 56px 0;">
+    <div style="max-width:50ch;margin-bottom:40px;">
+      <h1 style="margin:0 0 14px;font-size:42px;line-height:1.35;">ひとつの購読で、記事とアプリとコミュニティ。</h1>
+      <p class="muted" style="margin:0;font-size:16.5px;line-height:1.9;">
+        束に入るアプリは四半期に1本ずつ増えます。価格は上げません。値上げせずに価値を増やす方法は、これしかないからです。</p>
+    </div>
+    <div class="grid4" style="gap:20px;align-items:stretch;">
+    <div style="border:1px solid var(--rule);background:transparent;padding:28px;display:flex;flex-direction:column;gap:14px;">
+      <div style="height:23px;"></div>
+      <div class="serif" style="font-size:20px;font-weight:700;letter-spacing:.04em;">Free</div>
+      <div style="display:flex;align-items:baseline;gap:7px;">
+        <span class="serif" style="font-size:34px;font-weight:800;">¥0</span>
+        <span class="muted" style="font-size:13px;"></span></div>
+      <p class="muted" style="margin:0;font-size:13px;min-height:3.2em;">まず読む・まず使う。</p>
+      <ul class="muted" style="margin:0;padding:0;list-style:none;font-size:13.5px;flex-grow:1;"><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>制作ログを全文</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>定点観測の TOP5</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>アプリ無料枠（月20回）</span></li></ul>
+      <span class="btn btn-ghost" style="width:100%;">無料で始める</span>
+    </div>
+    <div style="border:2px solid var(--ink);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:14px;">
+      <div class="kicker" style="color:var(--shu);margin-bottom:8px;">いちばん選ばれています</div>
+      <div class="serif" style="font-size:20px;font-weight:700;letter-spacing:.04em;">Member</div>
+      <div style="display:flex;align-items:baseline;gap:7px;">
+        <span class="serif" style="font-size:34px;font-weight:800;">¥2,480</span>
+        <span class="muted" style="font-size:13px;">/ 月</span></div>
+      <p class="muted" style="margin:0;font-size:13px;min-height:3.2em;">毎週の全部と、アプリの Pro。</p>
+      <ul class="muted" style="margin:0;padding:0;list-style:none;font-size:13.5px;flex-grow:1;"><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>全記事・全アーカイブ</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>定点観測の全順位・時系列・CSV</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>全アプリの Pro 機能</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>コミュニティと月2回のライブ</span></li></ul>
+      <span class="btn" style="width:100%;">購読する</span><p class="dim" style="margin:12px 0 0;font-size:12px;">年払い ¥24,800（実質2ヶ月ぶん無料）</p>
+    </div>
+    <div style="border:1px solid var(--rule);background:transparent;padding:28px;display:flex;flex-direction:column;gap:14px;">
+      <div style="height:23px;"></div>
+      <div class="serif" style="font-size:20px;font-weight:700;letter-spacing:.04em;">All Access</div>
+      <div style="display:flex;align-items:baseline;gap:7px;">
+        <span class="serif" style="font-size:34px;font-weight:800;">¥98,000</span>
+        <span class="muted" style="font-size:13px;">/ 年</span></div>
+      <p class="muted" style="margin:0;font-size:13px;min-height:3.2em;">作る側に回る人へ。</p>
+      <ul class="muted" style="margin:0;padding:0;list-style:none;font-size:13.5px;flex-grow:1;"><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>Member の全部</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>データ API</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>月次オフィスアワー</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>Partner Perks 全部</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>新アプリの先行アクセス</span></li></ul>
+      <span class="btn" style="width:100%;">購読する</span><p class="dim" style="margin:12px 0 0;font-size:12px;">Perks の額面合計 [¥◯◯万円相当]</p>
+    </div>
+    <div style="border:1px solid var(--rule);background:transparent;padding:28px;display:flex;flex-direction:column;gap:14px;">
+      <div style="height:23px;"></div>
+      <div class="serif" style="font-size:20px;font-weight:700;letter-spacing:.04em;">Team</div>
+      <div style="display:flex;align-items:baseline;gap:7px;">
+        <span class="serif" style="font-size:34px;font-weight:800;">¥298,000</span>
+        <span class="muted" style="font-size:13px;">/ 年 5席</span></div>
+      <p class="muted" style="margin:0;font-size:13px;min-height:3.2em;">チームで読む・使う。</p>
+      <ul class="muted" style="margin:0;padding:0;list-style:none;font-size:13.5px;flex-grow:1;"><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>All Access の全部</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>法人管理コンソール</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>請求書払い・稟議用資料</span></li><li style="margin-bottom:9px;display:flex;gap:9px;"><span style="color:var(--ai);">—</span><span>社内共有権</span></li></ul>
+      <span class="btn" style="width:100%;">購読する</span><p class="dim" style="margin:12px 0 0;font-size:12px;">6席目以降は1席 [¥◯◯]</p>
     </div>
     </div>
-    <div class="card" style="margin-top:28px;">
-      <div style="font-weight:700;margin-bottom:6px;">海外の方へ</div>
-      <div class="muted" style="font-size:14px;">定点観測は日英で提供します。制作ログの英語版は要点のみ。コミュニティと批評は当面日本語だけです。英語圏向けは Member $19 / All Access $690。</div>
+
+    <div style="margin:56px 0 0;overflow-x:auto;">
+      <table style="border-collapse:collapse;width:100%;">
+        <thead><tr>
+          <th style="text-align:left;padding:0 12px 14px;font-size:12px;letter-spacing:.14em;color:var(--ink-3);font-weight:700;"></th>
+          <th style="text-align:left;padding:0 12px 14px;font-size:13px;">Free</th>
+          <th style="text-align:left;padding:0 12px 14px;font-size:13px;font-weight:700;">Member</th>
+          <th style="text-align:left;padding:0 12px 14px;font-size:13px;">All Access</th>
+          <th style="text-align:left;padding:0 12px 14px;font-size:13px;">Team</th>
+        </tr></thead>
+        <tbody><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">制作ログ（毎週金曜）</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全文</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">全文</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全文</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全文</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">定点観測（毎週火曜）</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">要約と TOP5</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">全文・全順位</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全文・全順位</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全文・全順位</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">時系列と CSV</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">○</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">測定用タスクセットの公開</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">○</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">アプリ</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">無料枠</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">全アプリ Pro</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全アプリ Pro</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全アプリ Pro</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">コミュニティ</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">○</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○ 非公開チャンネル</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○ 社内チャンネル</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">月2回のライブ</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">告知のみ</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">参加・アーカイブ</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">＋ 月次オフィスアワー</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">＋ 年1回の社内回</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">データ API</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">Partner Perks</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">一部</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全部</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">全部</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">新アプリ</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">公開後</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">公開と同時</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">先行アクセス</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">先行アクセス</td>
+  </tr><tr>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13.5px;font-weight:500;">請求書払い・稟議用資料</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;background:var(--card);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">—</td>
+    <td style="padding:13px 12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--ink-2);">○</td>
+  </tr></tbody>
+      </table>
     </div>
-  </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px;margin:56px 0 60px;">
+      <div>
+        <div class="sec-head" style="margin-bottom:0;"><span class="sec-title">よくある質問</span></div>
+            <div style="padding:20px 0;border-top:1px solid var(--rule-soft);">
+      <div class="serif" style="font-size:16.5px;font-weight:700;margin-bottom:7px;">なぜ制作ログは無料なのですか？</div>
+      <p class="muted" style="margin:0;font-size:14px;max-width:64ch;">私たちが本当に作っていることの証明であり、いちばん広がるものだからです。ここを有料にすると、広がりも証明も同時に閉じます。</p>
+    </div>    <div style="padding:20px 0;border-top:1px solid var(--rule-soft);">
+      <div class="serif" style="font-size:16.5px;font-weight:700;margin-bottom:7px;">アプリだけ使いたいのですが。</div>
+      <p class="muted" style="margin:0;font-size:14px;max-width:64ch;">無料枠のままずっと使えます。上限に当たったときだけ購読を検討してください。</p>
+    </div>    <div style="padding:20px 0;border-top:1px solid var(--rule-soft);">
+      <div class="serif" style="font-size:16.5px;font-weight:700;margin-bottom:7px;">解約するとどうなりますか？</div>
+      <p class="muted" style="margin:0;font-size:14px;max-width:64ch;">その期間の終わりまで使えます。解約の前に、最大3ヶ月の一時停止も選べます。</p>
+    </div>    <div style="padding:20px 0;border-top:1px solid var(--rule-soft);">
+      <div class="serif" style="font-size:16.5px;font-weight:700;margin-bottom:7px;">定点観測の数字は信用できますか？</div>
+      <p class="muted" style="margin:0;font-size:14px;max-width:64ch;">各記事に測定日・分母・提携関係を必ず併記しています。測定に使ったタスクセットもメンバーに公開しています。</p>
+    </div>
+      </div>
+      <aside style="border:1px solid var(--rule);background:var(--card);padding:26px;align-self:start;">
+        <div class="eyebrow" style="margin-bottom:12px;">Outside Japan</div>
+        <p class="muted" style="margin:0 0 14px;font-size:13.5px;line-height:1.85;">
+          定点観測は日英で出しています。制作ログの英語版は要点のみ。コミュニティと批評は当面日本語だけです。</p>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px;">
+          <div style="display:flex;justify-content:space-between;"><span>Member</span><span style="font-weight:700;">$19 / mo</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>All Access</span><span style="font-weight:700;">$690 / yr</span></div>
+        </div>
+        <p class="dim" style="margin:14px 0 0;font-size:12px;">提供物が日本語版より少ないことを、購入前に明示します。</p>
+      </aside>
+    </div>
+  </section>
+  <footer style="border-top:1px solid var(--rule);padding:40px 56px 48px;">
+    <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+      <div style="margin-right:auto;">
+        <div class="serif" style="font-size:16px;font-weight:800;letter-spacing:.06em;">daikanyama capital</div>
+        <p class="dim" style="margin:8px 0 0;font-size:12.5px;">作りながら書く。</p>
+      </div>
+      <div style="display:flex;gap:22px;font-size:12.5px;" class="muted">
+        <a>制作ログ</a><a>定点観測</a><a>実践</a><a>批評</a><a>プロダクト</a><a>プラン</a><a>English</a>
+      </div>
+    </div>
+    <div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--rule-soft);" class="dim">
+      <span style="font-size:11.5px;">定点観測の数字は、測定時点・分母・提携関係を必ず併記しています。</span>
+    </div>
+  </footer>
 </div>
 </x-dc>
 </body>

@@ -17,11 +17,15 @@ export const FrontmatterSchema = z.object({
   group: z.string(),
   publishedAt: z.string(),
   summary: z.string(),
-  /** free = 全文公開（＝ソーシャルの燃料）, member = 会員のみ全文 */
-  access: z.enum(["free", "member"]).default("member"),
+  /** どの連載に属するか。サイトの構造はこれで決まる（columns.ts） */
+  column: z.enum(["buildlog", "watch", "practice", "essay"]),
+  author: z.string(),
+  /**
+   * 公開範囲。省略すると連載の既定値（COLUMNS[column].defaultAccess）を使う。
+   * 制作ログは既定で free。ここを個別に締めることは基本しない。
+   */
+  access: z.enum(["free", "member"]).optional(),
   tags: z.array(z.string()).default([]),
-  /** 週次データ記事は自動生成の対象。人のエッセイと区別する */
-  kind: z.enum(["data", "essay"]).default("essay"),
   /** note / Substack への転載状況（03-distribution.md 2） */
   syndication: z
     .object({ note: z.string().optional(), substack: z.string().optional() })
@@ -30,7 +34,8 @@ export const FrontmatterSchema = z.object({
 
 export type Frontmatter = z.infer<typeof FrontmatterSchema>;
 
-export type Article = Frontmatter & {
+export type Article = Omit<Frontmatter, "access"> & {
+  access: "free" | "member";
   slug: string;
   locale: Locale;
   body: string;
