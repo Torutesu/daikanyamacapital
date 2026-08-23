@@ -30,14 +30,17 @@ export async function POST(request: NextRequest) {
 
   await track({ name: "checkout_start", locale, props: { plan, currency } });
 
+  // ログインしていることは決済の前提なので、Stripe の設定より先に確認する。
+  // ここを逆にすると、鍵が無い環境だけ未ログインで通ってしまい、本番と挙動が変わる。
+  const session = await getSession();
+  if (!session) {
+    const next = encodeURIComponent(`/${locale}/pricing`);
+    return NextResponse.redirect(new URL(`/${locale}/signin?next=${next}`, request.url), 303);
+  }
+
   if (!isStripeConfigured) {
     // 鍵が無くても導線が死なないようにする。開発時はそのまま権限を付けて挙動を見る
     return NextResponse.redirect(new URL(`/${locale}/account?dev_checkout=${plan}`, request.url), 303);
-  }
-
-  const session = await getSession();
-  if (!session) {
-    return NextResponse.redirect(new URL(`/${locale}/account?signin=1`, request.url), 303);
   }
 
   const priceId = await priceIdFor(plan, currency);

@@ -1,35 +1,26 @@
 import { cookies } from "next/headers";
-import { createClient } from "@supabase/supabase-js";
 import { hasSupabase } from "@dkc/db";
+import { isAuthConfigured, supabaseServer } from "./supabase-server";
 
 export type Session = { userId: string; email: string } | null;
 
 /**
- * Supabase Auth のセッション。
+ * ログイン中の会員。
  *
- * Supabase 未設定でもアプリが動くように、開発時は cookie でプランを差し替えられる
- * スタブに落ちる。ペイウォールの見え方を env なしで確認するための仕掛けで、
- * 本番では hasSupabase が true になるので通らない。
+ * 認証が未設定の開発時は、課金スタブの cookie があればログイン扱いにする。
+ * 画面と課金導線を env なしで最後まで触れるようにするための措置で、
+ * 本番では isAuthConfigured が true になるのでここは通らない。
  */
 export async function getSession(): Promise<Session> {
-  if (!hasSupabase) {
+  if (!isAuthConfigured) {
     const jar = await cookies();
-    // 開発時は課金スタブか旧 cookie のどちらかがあればログイン扱いにする
     return jar.get("dkc_dev_billing") || jar.get("dkc_dev_plan")
       ? { userId: "dev-user", email: "dev@example.com" }
       : null;
   }
 
-  const jar = await cookies();
-  const token = jar.get("sb-access-token")?.value;
-  if (!token) return null;
-
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    { auth: { persistSession: false } },
-  );
-  const { data, error } = await supabase.auth.getUser(token);
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
   return { userId: data.user.id, email: data.user.email ?? "" };
 }

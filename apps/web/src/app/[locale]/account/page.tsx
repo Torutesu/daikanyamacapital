@@ -8,6 +8,7 @@ import { readBillingState } from "@/lib/billing";
 import { currentEntitlement } from "@/lib/entitlements";
 import { getSession } from "@/lib/session";
 import { isStripeConfigured } from "@/lib/stripe";
+import { isAuthConfigured } from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 
@@ -70,15 +71,24 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         <section className="wrap-narrow" style={{ padding: "3rem 3rem 4rem" }}>
           <h1 style={{ margin: "0 0 1rem", fontSize: "1.9rem" }}>{c.title}</h1>
           <p className="muted">{c.signin}</p>
-          <p className="dim" style={{ fontSize: ".82rem" }}>{c.devHint}</p>
-          <form action={devSetPlan} style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: "1rem" }}>
-            {(["member", "all_access", "team"] as Plan[]).map((p) => (
-              <button key={p} className="btn-outline" name="plan" value={p} type="submit"
-                style={{ padding: ".55rem 1rem", fontSize: ".8rem", cursor: "pointer", fontFamily: "inherit", borderRadius: 2 }}>
-                {PLAN_LABEL[p]} として見る
-              </button>
-            ))}
-          </form>
+          <p style={{ marginTop: "1.2rem" }}>
+            <Link href={`/${locale}/signin?next=${encodeURIComponent(`/${locale}/account`)}`} className="btn">
+              {locale === "ja" ? "サインインする" : "Sign in"}
+            </Link>
+          </p>
+          {!isAuthConfigured && (
+            <>
+              <p className="dim" style={{ fontSize: ".82rem", marginTop: "2rem" }}>{c.devHint}</p>
+              <form action={devSetPlan} style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: ".6rem" }}>
+                {(["member", "all_access", "team"] as Plan[]).map((p) => (
+                  <button key={p} className="btn-outline" name="plan" value={p} type="submit"
+                    style={{ padding: ".55rem 1rem", fontSize: ".8rem", cursor: "pointer", fontFamily: "inherit", borderRadius: 2 }}>
+                    {PLAN_LABEL[p]} として見る
+                  </button>
+                ))}
+              </form>
+            </>
+          )}
         </section>
         <Footer locale={locale} />
       </>

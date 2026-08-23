@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Locale } from "@dkc/content";
+import { getSession } from "@/lib/session";
 
 const LABELS = {
-  ja: { login: "サインイン", subscribe: "購読する", menu: "メニュー", search: "検索" },
-  en: { login: "Sign in", subscribe: "Subscribe", menu: "Menu", search: "Search" },
+  ja: { login: "サインイン", account: "マイページ", signout: "サインアウト", subscribe: "購読する", menu: "メニュー", search: "検索" },
+  en: { login: "Sign in", account: "Account", signout: "Sign out", subscribe: "Subscribe", menu: "Menu", search: "Search" },
 } as const;
 
 /**
@@ -11,8 +12,9 @@ const LABELS = {
  * 左にメニューと検索、中央にワードマーク、右にサインインと購読。
  * ワードマークの左右へ罫線を伸ばして1本の線に乗せる。
  */
-export function Masthead({ locale }: { locale: Locale; active?: string }) {
+export async function Masthead({ locale }: { locale: Locale; active?: string }) {
   const l = LABELS[locale];
+  const session = await getSession();
 
   return (
     <header style={{ padding: "1rem 0 0" }}>
@@ -31,7 +33,19 @@ export function Masthead({ locale }: { locale: Locale; active?: string }) {
         </button>
 
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "1rem" }}>
-          <Link href={`/${locale}/account`} className="muted" style={{ fontSize: ".82rem" }}>{l.login}</Link>
+          {session ? (
+            <>
+              <Link href={`/${locale}/account`} className="muted" style={{ fontSize: ".82rem" }}>{l.account}</Link>
+              <form action={`/api/auth/signout?locale=${locale}`} method="post">
+                <button type="submit" className="dim"
+                  style={{ background: "none", border: 0, cursor: "pointer", fontSize: ".82rem", fontFamily: "inherit", padding: 0 }}>
+                  {l.signout}
+                </button>
+              </form>
+            </>
+          ) : (
+            <Link href={`/${locale}/signin`} className="muted" style={{ fontSize: ".82rem" }}>{l.login}</Link>
+          )}
           <Link href={`/${locale}/pricing`} className="btn">{l.subscribe}</Link>
         </div>
       </div>
