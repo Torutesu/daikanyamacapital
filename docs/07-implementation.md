@@ -122,6 +122,16 @@ POSTIZ_URL を入れる   → Postiz が繋いだ面はすべて自動
 3. **並行して**: Meta と TikTok に審査を出す（2〜4週）
 4. **審査が下りたら**: Postiz を自前ホストするか、IG / TikTok アダプタを足す
 
+### note / Substack の定期実行は、条件が揃うまで止めてある
+
+`.github/workflows/publish.yml` は手動実行だけにしてある。承認済みの投稿も、
+ログインの storage state も、Supabase の接続先も無い状態で定期実行しても、
+失敗ログが積み上がるだけで何も起きないため。次の3つが揃ってから schedule を戻す。
+
+1. Supabase に繋がっている
+2. `pnpm --filter @dkc/publisher login` で storage state を取得済み
+3. `DRY_RUN=1` の手動実行で、セレクタが壊れていないことを1度確認済み
+
 ## 6. 週次パイプライン
 
 ```

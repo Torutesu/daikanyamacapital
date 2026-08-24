@@ -1,10 +1,19 @@
 name: publish (note / substack)
 
 # note と Substack には投稿 API がないため、ブラウザ自動化で投稿する。
-# Playwright は Vercel の serverless で動かないので、実行体は Actions に置く。
+# Playwright は Vercel の serverless で動かないので、実行体だけをここに置いている。
+#
+# 定期実行は意図的に外してある。
+#   承認済みの投稿も、ログインの storage state も、Supabase の接続先も無い状態で
+#   30分ごとに回しても、赤いログが積み上がるだけで得るものが無い。
+# 下の3つが揃ってから schedule を戻す:
+#   1. Supabase に繋がっている（NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY）
+#   2. note / Substack の storage state を取得済み（pnpm --filter @dkc/publisher login）
+#   3. DRY_RUN=1 の手動実行で、セレクタが壊れていないことを1度確認済み
+# 戻すときはこの2行を on: の下に足す。
+#   schedule:
+#     - cron: "5,35 * * * *"
 on:
-  schedule:
-    - cron: "5,35 * * * *"   # 30分ごと。承認済み（queued）のものだけを拾う
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,17 +27,36 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+
+      # 資格情報が無い状態で走らせても失敗するだけなので、先に確認して静かに降りる
+      - id: preflight
+        run: |
+          if [ -z "${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" ] || [ -z "${{ secrets.NOTE_STORAGE_STATE }}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::必要な secrets が未設定のため投稿をスキップしました（SUPABASE_SERVICE_ROLE_KEY / NOTE_STORAGE_STATE）"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.preflight.outputs.ready == 'true'
+        uses: pnpm/action-setup@v4
         with: { version: 10 }
-      - uses: actions/setup-node@v4
+      - if: steps.preflight.outputs.ready == 'true'
+        uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @dkc/publisher exec playwright install --with-deps chromium
-      - run: pnpm --filter @dkc/publisher publish
+      - if: steps.preflight.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.preflight.outputs.ready == 'true'
+        run: pnpm --filter @dkc/publisher exec playwright install --with-deps chromium
+
+      # `publish` は pnpm の予約語（npm publish が走る）なので、スクリプト名は post
+      - if: steps.preflight.outputs.ready == 'true'
+        run: pnpm --filter @dkc/publisher run post
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           NOTE_STORAGE_STATE: ${{ secrets.NOTE_STORAGE_STATE }}
           SUBSTACK_STORAGE_STATE: ${{ secrets.SUBSTACK_STORAGE_STATE }}
           SUBSTACK_PUBLICATION: ${{ vars.SUBSTACK_PUBLICATION }}
-          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          # 明示的に 0 を渡したときだけ本当に投稿する。既定は下書き確認
+          DRY_RUN: ${{ inputs.dry_run == false && '0' || '1' }}

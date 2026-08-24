@@ -16,6 +16,12 @@ import { postToSubstack } from "./sites/substack";
 const BROWSER_PLATFORMS = ["note", "substack"] as const;
 const dryRun = process.env.DRY_RUN === "1";
 
+// 接続先が無いときは失敗ではなく「やることが無い」。落として赤くしない
+if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  console.info("[publisher] Supabase が未設定のためスキップしました");
+  process.exit(0);
+}
+
 const db = serviceClient();
 const { data: due, error } = await db
   .from("social_posts")
