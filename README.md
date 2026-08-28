@@ -28,6 +28,7 @@ Every（every.to）が「メディア → アプリ」の順で作った束を�
 | 07 | [implementation.md](docs/07-implementation.md) | **実装**: サイト構造・スタック・投稿基盤・課金・解析 |
 | 08 | [crm.md](docs/08-crm.md) | ライフサイクル段階とシーケンス7本、送信で守る4つ |
 | 09 | [gtm.md](docs/09-gtm.md) | 日本で決めきり、英語圏を初日から薄く動かす |
+| 10 | [ideas.md](docs/10-ideas.md) | **検討中**のアイデアと、決めていない論点の置き場 |
 
 ## 動かす
 
