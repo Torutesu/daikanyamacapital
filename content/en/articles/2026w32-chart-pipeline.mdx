@@ -1,0 +1,54 @@
+---
+title: "How we rebuild every weekly chart from data and labels"
+group: chart-pipeline-2026w32
+publishedAt: "2026-08-19"
+summary: We do not save the PNG. That makes every language and aspect ratio almost free.
+column: practice
+author: "Daikanyama Capital Editorial"
+reviewedBy: "Daikanyama Capital Editorial"
+methodology: "We regenerated Japanese and English charts in three aspect ratios from the same data, then checked values, wrapping, source labels, and legibility at mobile size."
+tags: [practice, charts]
+syndication: {}
+---
+
+When charts ship every week, changing the number is rarely the expensive part. The work accumulates around it: reopen the design file, replace the Japanese labels, make an English copy, rebuild the square version, then fix the vertical version after a long label wraps. Every manual transfer is another place for an old value or unit to survive.
+
+We stopped treating the final PNG as the source of truth. We now keep the source data, locale-specific labels, visual rules, source note, and measurement date. Images are generated for publication from that package.
+
+## The workflow
+
+We split a chart that looks like one object into four parts:
+
+1. Data containing values and categories.
+2. Locale files containing titles, units, legends, and notes.
+3. Shared design tokens for type, color, spacing, and line weight.
+4. Layout rules for 1:1, 4:5, 9:16, and article-wide output.
+
+Values and units stay separate. A percentage is stored as a number, not a preformatted string. That lets the English version move a unit or change decimal formatting without touching the underlying value. Source URL, retrieval date, and denominator live beside the data rather than in a designer's memory.
+
+The build produces every locale and ratio in one run. It also emits a small change report listing values and labels that moved since the previous edition. Review begins with that report, then moves to the rendered files.
+
+## The human review
+
+Generation is not publication. We use the same review sequence each week:
+
+- Totals, sort order, and direction of change match the source data.
+- The Japanese and English labels preserve the same meaning.
+- Units, denominator, source, and measurement date remain visible.
+- Long labels do not collide after wrapping.
+- Series can be distinguished without relying on color alone.
+- The smallest mobile render remains readable.
+
+A vertical chart is not a crop of a horizontal chart. On a phone, we reorder the headline, conclusion, primary value, and detail to match the reading sequence. Aspect ratio is an information-design decision, not an export setting.
+
+## Where it pays off
+
+An English edition is no longer a separate design project. Once the labels are reviewed, the required outputs already exist. The same is true when a distribution channel asks for a different ratio the day before publication.
+
+More importantly, every render points back to the same evidence. A correction starts with the data and regenerates every affected file. We do not have to remember which social image was copied before the correction.
+
+## What remains manual
+
+We do not automate the editorial question, the choice of which number deserves emphasis, or the judgment that a note is sufficient. A generator can reproduce a bad premise with perfect consistency. Incorrect source data can also spread to every size faster than a person could copy it.
+
+The deliverable is therefore larger than a PNG. It includes the data, labels, generation rules, and a record of the publication check. That package is what makes a weekly chart inexpensive to update without making it easier to publish an untraceable number.

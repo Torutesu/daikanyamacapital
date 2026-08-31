@@ -1,76 +1,73 @@
 import Link from "next/link";
+import { ArrowRight, Check, UsersThree } from "@phosphor-icons/react/ssr";
 import { resolveLocale, type Locale } from "@dkc/content";
 import { PLAN_DEFINITIONS, type Plan } from "@dkc/entitlements";
 import { Footer } from "@/components/footer";
 import { Masthead } from "@/components/masthead";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-const ORDER: Plan[] = ["free", "member", "all_access", "team"];
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = resolveLocale((await params).locale);
+  return pageMetadata({ locale, path: "pricing", title: locale === "ja" ? "プランと料金" : "Plans and pricing", description: locale === "ja" ? "Free、Member、Builderの違いと料金。法人向けのAI導入・実装支援はコンサルティングメニューでご案内します。" : "Compare Free, Member, and Builder plans. Company AI implementation services are scoped separately." });
+}
 
-const PLAN_COPY: Record<Plan, { name: string; sub: Record<Locale, string>; feats: Record<Locale, string[]>; note?: Record<Locale, string> }> = {
+const ORDER = ["free", "member", "all_access"] as const satisfies readonly Plan[];
+
+const PLAN_COPY = {
   free: {
     name: "Free",
-    sub: { ja: "まず読む・まず使う。", en: "Read and try, first." },
+    audience: { ja: "まず確かめたい人", en: "For exploring the work" },
+    sub: { ja: "読む・試すための入口。", en: "An honest way to read and try." },
     feats: {
-      ja: ["制作ログを全文", "定点観測の TOP5", "アプリ無料枠（月20回）"],
-      en: ["The Build Log in full", "Top 5 from The Watch", "App free tier (20/mo)"],
+      ja: ["制作ログを全文で読む", "定点観測の要点と TOP5", "全プロダクトの無料枠"],
+      en: ["The full Build Log", "The Watch summary and top five", "A free tier in every product"],
     },
+    note: { ja: "カード不要・期限なし", en: "No card · no expiry" },
   },
   member: {
     name: "Member",
-    sub: { ja: "毎週の全部と、アプリの Pro。", en: "Everything weekly, plus Pro." },
+    audience: { ja: "毎週、理解を深めたい人", en: "For learning with us every week" },
+    sub: { ja: "記事、データ、プロダクト、対話。", en: "Reporting, data, products, and conversation." },
     feats: {
-      ja: ["全記事・全アーカイブ", "定点観測の全順位・時系列・CSV", "全アプリの Pro 機能", "コミュニティと月2回のライブ"],
-      en: ["Every piece and the archive", "Full rankings, history and CSV", "Pro features in every app", "Community and two live sessions a month"],
+      ja: ["全記事と全アーカイブ", "全順位・時系列・CSV", "全プロダクトの Pro", "週次ラボと月2回のライブ"],
+      en: ["Every article and the archive", "Full rankings, history, and CSV", "Pro in every product", "Weekly lab and two live sessions monthly"],
     },
-    note: { ja: "年払い ¥24,800（実質2ヶ月ぶん無料）", en: "$190 billed annually" },
+    note: { ja: "月単位・いつでも解約可能", en: "Monthly · cancel any time" },
   },
   all_access: {
-    name: "All Access",
-    sub: { ja: "作る側に回る人へ。", en: "For people who build." },
+    name: "Builder",
+    audience: { ja: "実装する側に回る人", en: "For people putting the work into practice" },
+    sub: { ja: "検証・実装・公開を一緒に進める。", en: "Test, build, and publish alongside us." },
     feats: {
-      ja: ["Member の全部", "データ API", "月次オフィスアワー", "Partner Perks 全部", "新アプリの先行アクセス"],
-      en: ["Everything in Member", "Data API", "Monthly office hours", "All Partner Perks", "Early access to new apps"],
+      ja: ["Member のすべて", "月次オフィスアワー", "データ API と先行プロダクト", "制作ルームと Partner Perks"],
+      en: ["Everything in Member", "Monthly office hours", "Data API and early products", "Builder room and Partner Perks"],
     },
-    note: { ja: "Perks の額面合計 [¥◯◯万円相当]", en: "Perks worth [$X,XXX]" },
+    note: { ja: "年払い・月換算 ¥8,167", en: "Annual · equivalent to $57.50/mo" },
   },
-  team: {
-    name: "Team",
-    sub: { ja: "チームで読む・使う。", en: "For teams." },
-    feats: {
-      ja: ["All Access の全部", "法人管理コンソール", "請求書払い・稟議用資料", "社内共有権"],
-      en: ["Everything in All Access", "Admin console", "Invoicing and procurement docs", "Internal sharing rights"],
-    },
-    note: { ja: "6席目以降は1席 [¥◯◯]", en: "[$X] per additional seat" },
-  },
-};
+} as const;
 
-const TABLE: { label: Record<Locale, string>; cells: Record<Locale, [string, string, string, string]> }[] = [
-  { label: { ja: "制作ログ（毎週金曜）", en: "Build Log (Fridays)" }, cells: { ja: ["全文", "全文", "全文", "全文"], en: ["Full", "Full", "Full", "Full"] } },
-  { label: { ja: "定点観測（毎週火曜）", en: "The Watch (Tuesdays)" }, cells: { ja: ["要約と TOP5", "全文・全順位", "全文・全順位", "全文・全順位"], en: ["Summary + top 5", "Full", "Full", "Full"] } },
-  { label: { ja: "時系列と CSV", en: "History and CSV" }, cells: { ja: ["—", "○", "○", "○"], en: ["—", "✓", "✓", "✓"] } },
-  { label: { ja: "測定用タスクセットの公開", en: "The task set we measure with" }, cells: { ja: ["—", "○", "○", "○"], en: ["—", "✓", "✓", "✓"] } },
-  { label: { ja: "アプリ", en: "Apps" }, cells: { ja: ["無料枠", "全アプリ Pro", "全アプリ Pro", "全アプリ Pro"], en: ["Free tier", "All Pro", "All Pro", "All Pro"] } },
-  { label: { ja: "コミュニティ", en: "Community" }, cells: { ja: ["—", "○", "○ 非公開チャンネル", "○ 社内チャンネル"], en: ["—", "✓", "✓ private channel", "✓ team channel"] } },
-  { label: { ja: "月2回のライブ", en: "Live sessions" }, cells: { ja: ["告知のみ", "参加・アーカイブ", "＋ 月次オフィスアワー", "＋ 年1回の社内回"], en: ["Announcements", "Join + replay", "+ office hours", "+ annual team session"] } },
-  { label: { ja: "データ API", en: "Data API" }, cells: { ja: ["—", "—", "○", "○"], en: ["—", "—", "✓", "✓"] } },
-  { label: { ja: "Partner Perks", en: "Partner Perks" }, cells: { ja: ["—", "一部", "全部", "全部"], en: ["—", "Some", "All", "All"] } },
-  { label: { ja: "請求書払い・稟議用資料", en: "Invoicing and procurement" }, cells: { ja: ["—", "—", "—", "○"], en: ["—", "—", "—", "✓"] } },
+const COMPARE: { label: Record<Locale, string>; cells: Record<Locale, [string, string, string]> }[] = [
+  { label: { ja: "公開コンテンツ", en: "Public work" }, cells: { ja: ["制作ログ全文", "すべて", "すべて"], en: ["Full Build Log", "Everything", "Everything"] } },
+  { label: { ja: "定点観測", en: "The Watch" }, cells: { ja: ["要点・TOP5", "全順位・履歴・CSV", "全順位・履歴・API"], en: ["Summary + top five", "Full + history + CSV", "Full + history + API"] } },
+  { label: { ja: "プロダクト", en: "Products" }, cells: { ja: ["無料枠", "全プロダクト Pro", "Pro＋先行版"], en: ["Free tiers", "All products Pro", "Pro + early releases"] } },
+  { label: { ja: "コミュニティ", en: "Community" }, cells: { ja: ["公開イベント", "週次ラボ・月2回ライブ", "＋制作ルーム"], en: ["Public events", "Weekly lab + two lives", "+ builder room"] } },
+  { label: { ja: "相談", en: "Working support" }, cells: { ja: ["—", "メンバー同士", "月次オフィスアワー"], en: ["—", "Peer feedback", "Monthly office hours"] } },
 ];
 
 const FAQ: Record<Locale, [string, string][]> = {
   ja: [
-    ["なぜ制作ログは無料なのですか？", "私たちが本当に作っていることの証明であり、いちばん広がるものだからです。ここを有料にすると、広がりも証明も同時に閉じます。"],
-    ["アプリだけ使いたいのですが。", "無料枠のままずっと使えます。上限に当たったときだけ購読を検討してください。"],
-    ["解約するとどうなりますか？", "その期間の終わりまで使えます。解約の前に、最大3ヶ月の一時停止も選べます。"],
-    ["定点観測の数字は信用できますか？", "各記事に測定日・分母・提携関係を必ず併記しています。測定に使ったタスクセットもメンバーに公開しています。"],
+    ["どのプランから始めればいいですか？", "まずFreeで記事とプロダクトを試してください。毎週のデータと対話が必要になったらMember、実装相談と先行版が必要ならBuilderが合います。"],
+    ["コミュニティでは何をしますか？", "完成品の自慢ではなく、途中の検証、失敗、数字を持ち寄ります。週次ラボは非同期、ライブは月2回です。"],
+    ["アプリだけ使えますか？", "はい。無料枠は期限なしです。上限や履歴・書き出しが必要になった時だけMemberを検討してください。"],
+    ["法人で使いたい場合は？", "購読とは別にStudioで要件を伺います。席数、実装、研修、請求条件をまとめて設計します。"],
   ],
   en: [
-    ["Why is the Build Log free?", "It is the proof that we actually build, and it is what travels. Charging for it would close both at once."],
-    ["I only want the apps.", "Stay on the free tier as long as you like. Consider a membership when you hit the limit."],
-    ["What happens if I cancel?", "You keep access to the end of the period. You can also pause for up to three months instead."],
-    ["Can I trust the numbers?", "Every piece states its measurement date, denominator and any partnership. Members can see the task set we measure with."],
+    ["Where should I start?", "Start on Free. Move to Member when you need the full data and weekly conversation; choose Builder when you need implementation support and early releases."],
+    ["What happens in the community?", "People bring work in progress, failed tests, and numbers—not polished self-promotion. The weekly lab is asynchronous, with two live sessions a month."],
+    ["Can I use only the products?", "Yes. Free tiers do not expire. Consider Member only when you need higher limits, history, or exports."],
+    ["What about company use?", "Studio handles company needs separately: seats, implementation, training, procurement, and invoicing are scoped together."],
   ],
 };
 
@@ -81,126 +78,88 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   return (
     <>
       <Masthead locale={locale} />
-      <section className="wrap" style={{ padding: "3.5rem 3.5rem 0" }}>
-        <div style={{ maxWidth: "50ch", marginBottom: "2.5rem" }}>
-          <h1 style={{ margin: "0 0 .9rem", fontSize: "2.6rem", lineHeight: 1.35 }}>
-            {ja ? "ひとつの購読で、記事とアプリとコミュニティ。" : "One subscription: articles, apps, community."}
-          </h1>
-          <p className="muted" style={{ margin: 0, fontSize: "1.03rem", lineHeight: 1.9 }}>
-            {ja
-              ? "束に入るアプリは四半期に1本ずつ増えます。価格は上げません。値上げせずに価値を増やす方法は、これしかないからです。"
-              : "We add one app to the bundle every quarter and hold the price. It is the only way to grow value without raising it."}
-          </p>
-        </div>
+      <main className="route-page pricing-page">
+        <header className="route-hero route-hero--split pricing-hero">
+          <div>
+            <div className="eyebrow">MEMBERSHIP</div>
+            <h1>{ja ? "読むだけで終わらず、次の仕事を一緒につくる。" : "Go beyond reading. Build the next way of working with us."}</h1>
+          </div>
+          <div>
+            <p>{ja ? "Freeで確かめ、Memberで毎週参加し、Builderで実装する。法人向けの支援はStudioへ分けました。" : "Explore on Free, join the weekly rhythm as a Member, and implement as a Builder. Company work lives separately in Studio."}</p>
+            <Link href={`/${locale}/community`} className="route-text-link">{ja ? "コミュニティを見る" : "See the community"}<ArrowRight size={15} /></Link>
+          </div>
+        </header>
 
-        <div className="grid4" style={{ gap: "1.25rem", alignItems: "stretch" }}>
+        <section className="pricing-grid" aria-label={ja ? "個人向けプラン" : "Individual plans"}>
           {ORDER.map((plan) => {
             const def = PLAN_DEFINITIONS[plan];
             const copy = PLAN_COPY[plan];
             const primary = plan === "member";
-            const amount = ja
-              ? def.price.jpy === null ? "—" : `¥${def.price.jpy.toLocaleString("ja-JP")}`
-              : def.price.usd === null ? "—" : `$${def.price.usd.toLocaleString("en-US")}`;
-            const per = def.price.interval === "year" ? (ja ? "/ 年" : "/ yr")
-              : def.price.interval === "month" ? (ja ? "/ 月" : "/ mo") : "";
+            const amount = ja ? `¥${(def.price.jpy ?? 0).toLocaleString("ja-JP")}` : `$${(def.price.usd ?? 0).toLocaleString("en-US")}`;
+            const per = def.price.interval === "year" ? (ja ? "/ 年" : "/ yr") : def.price.interval === "month" ? (ja ? "/ 月" : "/ mo") : "";
 
             return (
-              <div key={plan} style={{
-                border: primary ? "2px solid var(--ink)" : "1px solid var(--rule)",
-                background: primary ? "var(--card)" : "transparent",
-                padding: "1.75rem", display: "flex", flexDirection: "column", gap: ".9rem",
-              }}>
-                <div className="kicker" style={{ color: primary ? "var(--shu)" : "transparent" }}>
-                  {ja ? "いちばん選ばれています" : "Most chosen"}
+              <article className={`pricing-card ${primary ? "is-primary" : ""}`} key={plan} id={plan === "member" ? "member" : plan === "all_access" ? "builder" : undefined}>
+                <div className="pricing-card__topline">
+                  <span>{copy.audience[locale]}</span>
+                  {primary && <strong>{ja ? "おすすめ" : "Recommended"}</strong>}
                 </div>
-                <div className="serif" style={{ fontSize: "1.2rem", fontWeight: 700, letterSpacing: ".04em" }}>{copy.name}</div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: ".45rem" }}>
-                  <span className="serif" style={{ fontSize: "2.1rem", fontWeight: 800 }}>{amount}</span>
-                  <span className="muted" style={{ fontSize: ".8rem" }}>{per}</span>
-                </div>
-                <p className="muted" style={{ margin: 0, fontSize: ".8rem", minHeight: "3.2em" }}>{copy.sub[locale]}</p>
-                <ul className="muted" style={{ margin: 0, padding: 0, listStyle: "none", fontSize: ".84rem", flexGrow: 1 }}>
-                  {copy.feats[locale].map((f) => (
-                    <li key={f} style={{ marginBottom: ".55rem", display: "flex", gap: ".55rem" }}>
-                      <span style={{ color: "var(--ai)" }}>—</span><span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
+                <h2>{copy.name}</h2>
+                <div className="pricing-card__price"><strong>{amount}</strong><span>{per}</span></div>
+                <p>{copy.sub[locale]}</p>
+                <ul>{copy.feats[locale].map((feature) => <li key={feature}><Check size={15} weight="bold" />{feature}</li>)}</ul>
                 {plan === "free" ? (
-                  <Link href={`/${locale}`} className="btn btn-ghost" style={{ width: "100%" }}>
-                    {ja ? "無料で始める" : "Start free"}
-                  </Link>
+                  <Link href={`/${locale}/signin?next=/${locale}/welcome`} className="btn btn-ghost">{ja ? "無料で始める" : "Start free"}<ArrowRight size={15} /></Link>
                 ) : (
                   <form action="/api/stripe/checkout" method="post">
                     <input type="hidden" name="plan" value={plan} />
                     <input type="hidden" name="locale" value={locale} />
-                    <button className="btn" type="submit" style={{ width: "100%" }}>{ja ? "購読する" : "Subscribe"}</button>
+                    <button className="btn" type="submit">{plan === "member" ? (ja ? "Memberになる" : "Become a Member") : (ja ? "Builderになる" : "Become a Builder")}<ArrowRight size={15} /></button>
                   </form>
                 )}
-                {copy.note && <p className="dim" style={{ margin: 0, fontSize: ".72rem" }}>{copy.note[locale]}</p>}
-              </div>
+                <small>{copy.note[locale]}</small>
+              </article>
             );
           })}
-        </div>
+        </section>
 
-        <div className="scroll-x" style={{ margin: "3.5rem 0 0" }}>
-          <table>
-            <thead>
-              <tr>
-                <th />
-                {["Free", "Member", "All Access", "Team"].map((n) => (
-                  <th key={n} style={{ textAlign: "left", padding: "0 .75rem .9rem", fontSize: ".82rem", fontWeight: n === "Member" ? 700 : 400 }}>{n}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {TABLE.map((row) => (
-                <tr key={row.label.ja}>
-                  <td style={{ padding: ".8rem .75rem", borderTop: "1px solid var(--rule-soft)", fontSize: ".84rem", fontWeight: 500 }}>
-                    {row.label[locale]}
-                  </td>
-                  {row.cells[locale].map((cell, i) => (
-                    <td key={i} style={{
-                      padding: ".8rem .75rem", borderTop: "1px solid var(--rule-soft)", fontSize: ".8rem",
-                      color: i === 1 ? "var(--ink)" : "var(--ink-2)",
-                      background: i === 1 ? "var(--card)" : "transparent",
-                    }}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(0,1fr)", gap: "3.5rem", margin: "3.5rem 0 3.5rem" }}>
+        <section className="community-preview">
+          <div className="community-preview__icon"><UsersThree size={31} weight="duotone" /></div>
           <div>
-            <div className="sec-head" style={{ marginBottom: 0 }}>
-              <span className="sec-title">{ja ? "よくある質問" : "Questions"}</span>
-            </div>
-            {FAQ[locale].map(([q, a]) => (
-              <div key={q} style={{ padding: "1.2rem 0", borderTop: "1px solid var(--rule-soft)" }}>
-                <div className="serif" style={{ fontSize: "1rem", fontWeight: 700, marginBottom: ".4rem" }}>{q}</div>
-                <p className="muted" style={{ margin: 0, fontSize: ".88rem", maxWidth: "64ch" }}>{a}</p>
-              </div>
-            ))}
+            <div className="eyebrow">COMMUNITY</div>
+            <h2>{ja ? "話すためではなく、前に進めるために集まる。" : "Gather to move the work forward, not to fill another chat."}</h2>
+            <p>{ja ? "週次ラボ、月2回のライブ、Builder向けオフィスアワー。成果物・失敗・数字を持ち寄る小さな編集室です。" : "A weekly lab, two live sessions a month, and Builder office hours—a small editorial room for work, failures, and evidence."}</p>
           </div>
-          <aside style={{ border: "1px solid var(--rule)", background: "var(--card)", padding: "1.6rem", alignSelf: "start" }}>
-            <div className="eyebrow" style={{ marginBottom: ".7rem" }}>{ja ? "Outside Japan" : "About the Japanese edition"}</div>
-            <p className="muted" style={{ margin: "0 0 .9rem", fontSize: ".84rem", lineHeight: 1.85 }}>
-              {ja
-                ? "定点観測は日英で出しています。制作ログの英語版は要点のみ。コミュニティと批評は当面日本語だけです。"
-                : "The Watch ships in both languages. The Build Log comes in English as a summary. The community and essays are Japanese-only for now."}
-            </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: ".4rem", fontSize: ".84rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>Member</span><span style={{ fontWeight: 700 }}>$19 / mo</span></div>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>All Access</span><span style={{ fontWeight: 700 }}>$690 / yr</span></div>
-            </div>
-            <p className="dim" style={{ margin: ".9rem 0 0", fontSize: ".72rem" }}>
-              {ja ? "提供物が日本語版より少ないことを、購入前に明示します。" : "We state up front that this edition includes less than the Japanese one."}
-            </p>
-          </aside>
-        </div>
-      </section>
+          <Link href={`/${locale}/community`} className="btn btn-ghost">{ja ? "普段の活動を見る" : "See how it works"}<ArrowRight size={15} /></Link>
+        </section>
+
+        <section className="plan-compare">
+          <div className="plan-compare__head">
+            <div className="section-label">{ja ? "違いを比較" : "Compare plans"}</div>
+            <span>{ja ? "横にスワイプして比較" : "Swipe sideways to compare"}</span>
+          </div>
+          <div className="scroll-x">
+            <table>
+              <thead><tr><th /><th>Free</th><th>Member</th><th>Builder</th></tr></thead>
+              <tbody>{COMPARE.map((row) => <tr key={row.label.ja}><th scope="row">{row.label[locale]}</th>{row.cells[locale].map((cell, index) => <td className={index === 1 ? "is-member" : ""} key={`${index}-${cell}`}>{cell}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="studio-plan-band" id="team">
+          <div>
+            <div className="eyebrow">FOR TEAMS</div>
+            <h2>{ja ? "法人は、席数より先に動く仕事を決める。" : "For teams, define the working outcome before the seat count."}</h2>
+            <p>{ja ? "チーム購読、請求書、実践セッション、最初の実装を一つの相談で整理します。固定プランへ無理に当てはめません。" : "We scope team access, invoicing, a working session, and the first implementation in one conversation instead of forcing a fixed plan."}</p>
+          </div>
+          <Link href={`/${locale}/consulting`} className="btn">{ja ? "コンサルメニューを見る" : "See consulting services"}<ArrowRight size={15} /></Link>
+        </section>
+
+        <section className="pricing-faq">
+          <div className="section-label">{ja ? "よくある質問" : "Questions"}</div>
+          <div>{FAQ[locale].map(([question, answer]) => <article key={question}><h2>{question}</h2><p>{answer}</p></article>)}</div>
+        </section>
+      </main>
       <Footer locale={locale} />
     </>
   );

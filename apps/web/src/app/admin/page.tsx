@@ -33,6 +33,8 @@ export default async function AdminPage() {
     <main className="wrap wrap-wide">
       <div style={{ display: "flex", alignItems: "baseline", gap: "1.2rem" }}>
         <h1 style={{ margin: 0 }}>投稿キュー</h1>
+        <a href="/admin/editorial" className="muted" style={{ fontSize: ".82rem" }}>制作デスクへ</a>
+        <a href="/admin/inquiries" className="muted" style={{ fontSize: ".82rem" }}>相談問い合わせへ</a>
         <a href="/admin/members" className="muted" style={{ fontSize: ".82rem" }}>会員管理へ</a>
       </div>
       <p className="muted">

@@ -1,0 +1,50 @@
+---
+title: "We ran the same work through ten agents and measured success"
+group: agent-success-rate-2026q3
+publishedAt: "2026-08-11"
+summary: We use the work we actually run each week, not a public benchmark. That changes the ranking.
+column: watch
+author: "Daikanyama Capital Editorial"
+reviewedBy: "Daikanyama Capital Editorial"
+methodology: "We gave ten agents the same twelve jobs from our weekly work and reviewed completion criteria, correction rounds, handoff quality, and failure reason. This is an operating comparison, not a general capability leaderboard."
+tags: [watch, agents, reliability]
+syndication: {}
+---
+
+The question we need to answer is not which agent looks smartest in a demonstration. It is whether an agent can finish a particular job, leave evidence, and stop when a person needs to decide.
+
+We compared ten agents using work that had already appeared in our weekly operation. The objective was not to publish a universal ranking. It was to decide which jobs each agent could own and where a human checkpoint still belonged.
+
+## How we measured it
+
+The test set contains twelve jobs across research, drafting, table cleanup, code changes, testing, and synthesis from existing material. Each agent received the same inputs, available references, constraints, and definition of done.
+
+We counted a run as successful only when all of the following were true:
+
+- Every requested deliverable existed.
+- Unsupported facts or sources had not been added.
+- Existing files and out-of-scope work remained intact.
+- Required checks or tests had been run.
+- A person could move the result into the next stage without reconstructing the work.
+
+We also recorded correction rounds, human review time, and the point at which a run stopped. A 70 percent first-pass rate with one predictable edit is operationally different from a 70 percent rate whose failures silently corrupt the output.
+
+## What happened
+
+Under these conditions, the success-rate gap between the top and bottom groups was close to three times. The more useful finding was the shape of failure.
+
+The stronger group tended to stop with a specific question when evidence or authority was missing. Even failed runs left an artifact and a log that a person could continue. The weaker group more often presented an unverified result as complete, filled a gap with an invented assumption, or changed work beyond the stated boundary.
+
+Differences were smaller in constrained writing tasks and wider in work spanning code, multiple files, or external evidence. Longer tasks rewarded state management and honest uncertainty at least as much as raw generation quality.
+
+## We did not choose one default for everything
+
+The result moved us away from a single company-wide agent. We now keep a short list by job type and define a fallback when the first choice fails. Expensive capability is reserved for the stage where judgment or complex integration matters. Routine extraction and formatting can use a faster, cheaper option.
+
+Our operating table places first-pass success beside correction rounds, review time, and severe-failure count. A strong average does not outweigh a failure mode that fabricates evidence in a publication workflow.
+
+## Limits and a useful starting point
+
+This is not a general model ranking. It reflects our twelve jobs, our prompts, our review standard, and the product versions available during the run. Products change quickly, so the same set must be rerun instead of treated as a permanent verdict.
+
+A team can start without designing an artificial benchmark. Select five to ten jobs a person completed last week. Write one sentence defining completion for each. Run them unchanged, and measure both whether the output passed and how many minutes a person spent checking it. That small test is usually more valuable for deployment decisions than a larger score disconnected from the work.

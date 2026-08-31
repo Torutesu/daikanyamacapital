@@ -7,3 +7,8 @@ dist/
 *.tsbuildinfo
 .DS_Store
 apps/web/public/generated/
+.vercel
+.env*.local
+.codex/
+audits/
+supabase/.temp/

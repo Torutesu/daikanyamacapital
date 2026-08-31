@@ -1,0 +1,54 @@
+---
+title: "This week’s build log — adding approval, removing one layer of automation"
+group: build-log-2026w34
+publishedAt: "2026-08-21"
+summary: Generated posts can no longer leave as drafts without approval, and we stopped browser automation for Instagram.
+column: buildlog
+author: "Daikanyama Capital Editorial"
+reviewedBy: "Daikanyama Capital Editorial"
+methodology: "We checked approval state, execution authority, and retry behavior for each publication path, including tests that prevent any external send before approval. Weekly figures are a single-period internal count, not a long-term trend."
+access: free
+tags: [build log, automation]
+syndication: {}
+---
+
+This week we reduced automation in order to make publication safer. The pipeline still turns an approved article into draft social posts, but every generated item now stops before distribution. A person must approve the destination, language, image, copy, and scheduled time before a publication job can exist.
+
+Automation increases the speed of both correct and incorrect work. Our definition of done therefore included the ability to identify who approved the exact version that left the system.
+
+## What shipped
+
+- Every social post produced by the weekly pipeline now stops as a **draft**. Nothing can leave through any channel before approval.
+- Publishing to note and Substack moved out of the web application and into a separate runtime. Neither service offers the posting API we need, so the execution constraints are different.
+
+The approval view places the source article, generated post, media, destination, locale, and planned time in one review unit. An edit creates a new version. Approval points to that version, so a later article change cannot silently alter the scheduled post.
+
+The distribution worker cannot edit an article. It receives only the approved material needed for its destination. That keeps publication authority narrow and prevents a worker failure from writing back into editorial content.
+
+## What did not work
+
+We tested expanding browser automation to Instagram, then stopped.
+
+Some platforms require an approved official route before a post receives the intended distribution. Browser-driven publication is also sensitive to interface changes and needs separate review of platform rules and account protection. Shipping faster did not justify extending it to a production account before those conditions were clear.
+
+The conclusion was simple: **we will not bet an account on automation whose value and safety we cannot verify**. Those destinations remain outside the automated path until the official route and its conditions are confirmed.
+
+Automation went down. The number of fragile paths went down with it.
+
+## Approval without a new bottleneck
+
+Sending every item to one editor can replace an automation problem with an approval queue. We narrowed the review by post type. A post containing a factual claim emphasizes numbers and sources. An event announcement emphasizes time and link. A quotation emphasizes fidelity to the source.
+
+An item cannot be approved until its required checks are present. A returned item also carries a reason such as evidence, wording, image, destination, or timing. Repeated reasons are input for improving the generation rule. Approval becomes feedback to the production system rather than an isolated gate.
+
+## Numbers
+
+- Free registrations +38
+- Paid conversions +4
+- Weekly delivery reach 62%
+
+Registrations and conversions are changes during this week. Delivery reach is the share of intended recipients for whom delivery was confirmed. A single week is not enough to attribute these outcomes to the approval change.
+
+The next measures are operational: time from draft generation to approval, return rate, repeated return reason, and correction count after publication. Those numbers will show whether the new checkpoint improves quality or merely moves delay into a queue.
+
+We did not publish more posts this week. We gained a clear record of who checked what and which version left the system. Before increasing production speed again, we made a place where the system can stop.

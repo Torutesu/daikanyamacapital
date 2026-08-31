@@ -47,7 +47,7 @@ export async function getWeeklyWatch(campaign: string): Promise<WeeklyDataset> {
       ja: "定額の据え置きと引き換えに従量部分が増え、実質単価は上がっている。",
       en: "Flat prices held, but metered usage grew — effective cost is up.",
     },
-    source: "daikanyama capital 定点観測 / 各社の公開価格",
+    source: "Daikanyama Capital 定点観測 / 各社の公開価格",
     unit: "%",
     items: [
       { label: "Tool A（エージェント）", value: 42.0 },

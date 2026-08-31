@@ -39,6 +39,20 @@ export type DraftPost = {
   status: "draft";
 };
 
+export type EditorialRepurposeInput = {
+  articleId: string;
+  articleSlug: string;
+  locale: "ja" | "en";
+  title: string;
+  summary: string;
+  /** 本文から編集者が確定した要点。未指定なら summary を使う。 */
+  highlights?: string[];
+  url: string;
+  scheduledFrom: Date;
+};
+
+export type EditorialDraftPost = DraftPost & { editorial_article_id: string };
+
 const fmt = (v: number, unit: string | undefined, locale: "ja" | "en") =>
   `${new Intl.NumberFormat(locale === "ja" ? "ja-JP" : "en-US", {
     maximumFractionDigits: 1,
@@ -133,4 +147,80 @@ export function repurpose(input: RepurposeInput, slots: SlotSpec[] = WEEKLY_SLOT
     scheduled_at: jst(input.weekOf, slot.weekday, slot.hour, slot.minute ?? 0).toISOString(),
     status: "draft" as const,
   }));
+}
+
+/**
+ * 一般記事から配信面ごとの「編集可能な下書き」を作る。
+ * 事実を足さず、記事タイトル・要約・編集者が選んだ要点だけを再構成する。
+ */
+export function repurposeEditorialArticle(input: EditorialRepurposeInput): EditorialDraftPost[] {
+  const points = (input.highlights?.filter(Boolean).slice(0, 5) ?? []);
+  const highlights = points.length > 0 ? points : [input.summary];
+  const tracked = (platform: SocialPlatform) => trackedUrl(
+    input.url,
+    platform,
+    input.locale,
+    `article-${input.articleSlug}`,
+  );
+  const at = (hours: number) => new Date(input.scheduledFrom.getTime() + hours * 60 * 60 * 1000).toISOString();
+  const isJa = input.locale === "ja";
+  const bullets = highlights.map((point, index) => `${index + 1}. ${point}`).join("\n");
+  const base = {
+    editorial_article_id: input.articleId,
+    article_slug: input.articleSlug,
+    locale: input.locale,
+    media: [],
+    status: "draft" as const,
+  };
+
+  const drafts: EditorialDraftPost[] = [
+    {
+      ...base,
+      platform: "x",
+      variant: "thread",
+      body: `${input.title}\n\n${bullets}\n\n${isJa ? "本文と根拠" : "Full article and sources"}:\n${tracked("x")}`,
+      scheduled_at: at(1),
+    },
+    {
+      ...base,
+      platform: "instagram",
+      variant: "carousel-copy",
+      body: `${input.title}\n\n${bullets}\n\n${input.summary}\n\n${isJa ? "プロフィールのリンクから本文へ" : "Read the full article from the link in bio"}`,
+      scheduled_at: at(4),
+    },
+    {
+      ...base,
+      platform: "tiktok",
+      variant: "short-script",
+      body: `${isJa ? "［ショート動画台本］" : "[Short video script]"}\n0-3s: ${input.title}\n3-12s: ${highlights[0]}\n12-24s: ${highlights.slice(1).join(" / ") || input.summary}\n24-30s: ${isJa ? "根拠と全文はプロフィールから" : "Sources and full article in bio"}`,
+      scheduled_at: at(8),
+    },
+  ];
+
+  if (input.locale === "ja") {
+    drafts.push({
+      ...base,
+      platform: "note",
+      variant: "excerpt",
+      body: `${input.title}\n\n${input.summary}\n\n${bullets}\n\n──\n出典と全文：${tracked("note")}`,
+      scheduled_at: at(24),
+    });
+  } else {
+    drafts.push({
+      ...base,
+      platform: "substack",
+      variant: "excerpt",
+      body: `${input.title}\n\n${input.summary}\n\n${bullets}\n\nSources and full article: ${tracked("substack")}`,
+      scheduled_at: at(24),
+    });
+  }
+
+  drafts.push({
+    ...base,
+    platform: "newsletter",
+    variant: "article",
+    body: `${input.title}\n\n${input.summary}\n\n${tracked("newsletter")}`,
+    scheduled_at: at(2),
+  });
+  return drafts;
 }

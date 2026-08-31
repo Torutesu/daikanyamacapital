@@ -1,0 +1,10 @@
+.git
+.codex
+audits
+.turbo
+node_modules
+**/node_modules
+apps/web/.next
+**/.next
+supabase/.temp
+*.log

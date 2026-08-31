@@ -13,7 +13,7 @@ import { writeDevBilling } from "@/lib/billing";
 export async function sendMagicLink(formData: FormData): Promise<void> {
   const email = String(formData.get("email") ?? "").trim();
   const locale = String(formData.get("locale") ?? "ja");
-  const next = String(formData.get("next") ?? `/${locale}/account`);
+  const next = String(formData.get("next") ?? `/${locale}/welcome`);
   if (!email) redirect(`/${locale}/signin?error=empty`);
 
   if (!isAuthConfigured) {

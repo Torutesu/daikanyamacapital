@@ -31,8 +31,8 @@ export type Sequence = {
 };
 
 const SIGNATURE = {
-  ja: "\n\n——\ndaikanyama capital\n配信停止: {{unsubscribe_url}}",
-  en: "\n\n——\ndaikanyama capital\nUnsubscribe: {{unsubscribe_url}}",
+  ja: "\n\n——\nDaikanyama Capital\n配信停止: {{unsubscribe_url}}",
+  en: "\n\n——\nDaikanyama Capital\nUnsubscribe: {{unsubscribe_url}}",
 };
 
 /**

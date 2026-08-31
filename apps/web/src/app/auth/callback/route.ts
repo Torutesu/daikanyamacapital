@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const locale = resolveLocale(url.searchParams.get("locale") ?? undefined);
-  const next = url.searchParams.get("next") ?? `/${locale}/account`;
+  const next = url.searchParams.get("next") ?? `/${locale}/welcome`;
 
   if (!isAuthConfigured || !code) {
     return NextResponse.redirect(new URL(`/${locale}/signin?error=send`, request.url));

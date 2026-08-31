@@ -13,6 +13,12 @@ export const EVENTS = [
   "paywall_hit",      // 記事のペイウォール到達
   "app_limit_hit",    // アプリ内で制限に到達（最も転換率が高い接点）
   "upgrade_click",
+  "consulting_lead",
+  "onboarding_goal_selected",
+  "product_value_viewed",
+  "article_save",
+  "save_signup_cta",
+  "saved_library_view",
 ] as const;
 
 export type EventName = (typeof EVENTS)[number];

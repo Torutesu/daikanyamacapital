@@ -111,7 +111,7 @@ export function renderRankingChart(input: RankingChartInput): string {
     <text x="${pad}" y="${h - pad + sourceSize / 2}" font-size="${sourceSize}"
       fill="${INK_SECONDARY}">${escapeXml(`${t.source}: ${input.source}`)}</text>
     <text x="${w - pad}" y="${h - pad + sourceSize / 2}" font-size="${sourceSize}"
-      fill="${INK_SECONDARY}" text-anchor="end">daikanyama capital</text>
+      fill="${INK_SECONDARY}" text-anchor="end">Daikanyama Capital</text>
   </g>
 </svg>`;
 }

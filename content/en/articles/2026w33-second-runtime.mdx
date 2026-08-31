@@ -1,0 +1,49 @@
+---
+title: "We added a second runtime for surfaces without a posting API"
+group: second-runtime-2026w33
+publishedAt: "2026-08-14"
+summary: note and Substack now run somewhere else. Here is why we split the runtime and how we chose its home.
+column: buildlog
+author: "Daikanyama Capital Editorial"
+reviewedBy: "Daikanyama Capital Editorial"
+methodology: "We classified each destination by API availability, authentication, execution time, retry safety, and approval requirements before separating browser-based distribution from the web application."
+tags: [build log, automation]
+syndication: {}
+---
+
+Putting writing, approval, and distribution in one application makes the first diagram simple. It becomes less simple when short API requests and long browser sessions share the same runtime. Their time limits, credentials, failure states, and retry behavior are different.
+
+This week we moved only the note and Substack distribution paths into a separate runtime. The goal was not more automation. It was to ensure a failure in one destination could not block the site or the other distribution channels.
+
+## The boundary we used
+
+For each destination we wrote down six things:
+
+- Whether a supported publishing API exists.
+- Whether the operation finishes within a short request.
+- Whether retrying is safe or can create a duplicate.
+- Where authentication material must live.
+- Whether a failed attempt leaves a recoverable draft.
+- Whether a person can approve the exact version before execution.
+
+Destinations with a supported API, a stable external ID, and safe retry behavior can remain with the web application. Work that needs a browser, a long session, or inspection of page state goes to the second runtime.
+
+## How a publication moves
+
+Editorial approval creates a distribution job containing the approved article identifier, locale, destination, scheduled time, and version of the generated post. The worker checks the approval state again before it starts. It cannot edit the article; it can only read the material needed for that destination.
+
+After publication, the worker records the external ID or URL. If the browser stops in an uncertain state, it does not press the button again automatically. Browser actions are not always idempotent, so the job moves to a human-review state. That makes a duplicate less likely and leaves the decision visible.
+
+The web application owns editing, approval, job creation, and the result screen. The browser worker owns only the narrow publication action. Credentials and authority stay inside the smallest useful boundary.
+
+## The decision
+
+We gave up on putting everything in one box. A single runtime can look efficient while coupling unrelated failures: a destination login expires and the main publishing flow stalls; a normal web deployment interrupts a browser session; a retry duplicates a post.
+
+With the split, normal site publication and supported API channels continue when the browser worker is unavailable. We can stop the worker without affecting the public site. Monitoring also becomes clearer: web response health and distribution-job completion are different signals.
+
+## What we still do by hand
+
+The absence of an API is not sufficient reason to automate a browser. We keep a destination manual when its terms, publication visibility, or account-protection requirements are unclear. The same applies when every run requires identity confirmation or when a failure would put a high-value account at risk.
+
+Our rule is simple: do not add automation unless we can explain where it stops, who reviews it, and which operations are safe to repeat. The second runtime matters because it localizes failure, not because it increases the number of automated posts.

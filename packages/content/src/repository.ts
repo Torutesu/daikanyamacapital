@@ -19,10 +19,20 @@ function localeDir(locale: Locale) {
 }
 
 function estimateReadingMinutes(body: string, locale: Locale): number {
-  // 日本語は文字数、英語は語数で見る
-  const size = locale === "ja" ? body.replace(/\s/g, "").length : body.split(/\s+/).length;
-  const perMinute = locale === "ja" ? 600 : 250;
-  return Math.max(1, Math.round(size / perMinute));
+  // 記法を読了量へ混ぜず、日本語は可読文字数、英語は語数で測る。
+  // 端数は切り上げる。短い記事まで一律「1分」に丸めないため。
+  const plain = body
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^#{1,6}\s+|^[-*>]\s+|[*_`~|]/gm, " ");
+  const size = locale === "ja"
+    ? plain.replace(/\s/g, "").length
+    : (plain.match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu) ?? []).length;
+  // 実装・運用の記事は表や条件を照合しながら読むため、一般的な軽い読み物より控えめに置く。
+  const perMinute = locale === "ja" ? 400 : 170;
+  return Math.max(1, Math.ceil(size / perMinute));
 }
 
 async function parse(locale: Locale, file: string): Promise<Article | null> {

@@ -74,7 +74,7 @@ export default async function ColumnPage({
           </p>
           <div className="byline" style={{ fontSize: ".84rem" }}>
             <span className="avatar" style={{ width: 30, height: 30 }} />
-            <span>{articles[0]?.author ?? "[書き手]"}</span>
+            <span>{articles[0]?.author ?? (locale === "ja" ? "代官山Capital編集部" : "Daikanyama Capital Editorial")}</span>
             <span className="dim">{def.cadence[locale]}</span>
           </div>
         </div>
@@ -105,8 +105,8 @@ export default async function ColumnPage({
         {all.length === 0 && (
           <p className="muted" style={{ paddingBottom: "3rem" }}>
             {locale === "ja"
-              ? `content/${locale}/articles/ に column: ${column} の記事を置くとここに並びます。`
-              : `Add articles with column: ${column} under content/${locale}/articles/.`}
+              ? "この連載の次の記事を準備しています。"
+              : "The next story in this series is being prepared."}
           </p>
         )}
 

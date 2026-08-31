@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { ArrowRight, EnvelopeSimple } from "@phosphor-icons/react/ssr";
 import { resolveLocale } from "@dkc/content";
 import { Footer } from "@/components/footer";
 import { Masthead } from "@/components/masthead";
-import { isAuthConfigured } from "@/lib/supabase-server";
 import { sendMagicLink } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -17,8 +17,8 @@ const COPY = {
     sentNote: "届かない場合は迷惑メールをご確認ください。5分ほど待っても届かなければ、もう一度お試しください。",
     errorEmpty: "メールアドレスを入れてください。",
     errorSend: "送信できませんでした。しばらく置いてからもう一度お試しください。",
-    dev: "認証が未設定のため、送信するとそのままログイン状態になります。",
     noAccount: "はじめての方も、同じ入口から登録できます。",
+    freeNote: "無料プランはクレジットカード不要。パスワードもありません。",
     pricing: "プランを見る",
   },
   en: {
@@ -30,8 +30,8 @@ const COPY = {
     sentNote: "Check your spam folder if it doesn't arrive. Try again if nothing shows up in five minutes.",
     errorEmpty: "Please enter an email address.",
     errorSend: "We couldn't send it. Please try again in a moment.",
-    dev: "Auth is not configured, so submitting will sign you in directly.",
     noAccount: "New here? The same form creates your account.",
+    freeNote: "The free plan needs no credit card and no password.",
     pricing: "See plans",
   },
 } as const;
@@ -49,47 +49,42 @@ export default async function SignInPage({
   return (
     <>
       <Masthead locale={locale} />
-      <section className="wrap-narrow" style={{ padding: "3.5rem 3rem 5rem", maxWidth: "34rem" }}>
-        <h1 style={{ margin: "0 0 1rem", fontSize: "1.9rem" }}>{c.title}</h1>
+      <main className="auth-page">
+        <section className="auth-panel">
+          <EnvelopeSimple size={28} weight="duotone" />
+          <h1>{c.title}</h1>
 
         {q.sent ? (
-          <div style={{ border: "1px solid var(--rule)", background: "var(--surface)", padding: "1.4rem" }}>
-            <p style={{ margin: "0 0 .7rem", fontSize: ".95rem" }}>{c.sent(q.sent)}</p>
-            <p className="dim" style={{ margin: 0, fontSize: ".8rem" }}>{c.sentNote}</p>
+          <div className="auth-notice">
+            <p>{c.sent(q.sent)}</p>
+            <p className="dim">{c.sentNote}</p>
           </div>
         ) : (
           <>
-            <p className="muted" style={{ margin: "0 0 1.6rem", fontSize: ".95rem" }}>{c.lead}</p>
+            <p className="muted auth-lead">{c.lead}</p>
             {q.error && (
-              <p style={{ color: "var(--shu)", fontSize: ".85rem", margin: "0 0 1rem" }}>
+              <p className="auth-error">
                 {q.error === "empty" ? c.errorEmpty : c.errorSend}
               </p>
             )}
-            <form action={sendMagicLink} style={{ display: "flex", flexDirection: "column", gap: ".9rem" }}>
+            <form action={sendMagicLink} className="auth-form">
               <input type="hidden" name="locale" value={locale} />
-              <input type="hidden" name="next" value={q.next ?? `/${locale}/account`} />
+              <input type="hidden" name="next" value={q.next ?? `/${locale}/welcome`} />
               <input
                 name="email" type="email" required autoComplete="email" placeholder={c.placeholder}
-                style={{
-                  background: "var(--bg)", border: "1px solid var(--rule)", color: "var(--ink)",
-                  padding: ".85rem 1rem", fontSize: "1rem", fontFamily: "inherit", borderRadius: 2,
-                }}
               />
-              <button className="btn" type="submit" style={{ cursor: "pointer", fontFamily: "inherit" }}>
-                {c.submit}
+              <button className="btn" type="submit">
+                {c.submit}<ArrowRight size={15} />
               </button>
             </form>
-            <p className="dim" style={{ margin: "1rem 0 0", fontSize: ".8rem" }}>{c.noAccount}</p>
-            {!isAuthConfigured && (
-              <p className="dim" style={{ margin: ".6rem 0 0", fontSize: ".78rem" }}>{c.dev}</p>
-            )}
+            <p className="dim auth-note">{c.noAccount}</p>
+            <p className="auth-free-note">{c.freeNote}</p>
           </>
         )}
 
-        <p style={{ marginTop: "2.5rem" }}>
-          <Link href={`/${locale}/pricing`} className="muted" style={{ fontSize: ".85rem" }}>{c.pricing}</Link>
-        </p>
-      </section>
+          <Link href={`/${locale}/pricing`} className="route-text-link auth-pricing">{c.pricing}<ArrowRight size={15} /></Link>
+        </section>
+      </main>
       <Footer locale={locale} />
     </>
   );

@@ -1,0 +1,8 @@
+{
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter @dkc/web build",
+  "outputDirectory": "apps/web/.next",
+  "crons": [
+    { "path": "/api/cron/weekly", "schedule": "0 21 * * 0" }
+  ]
+}

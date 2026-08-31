@@ -8,7 +8,7 @@ import type { ColumnKey, Locale } from "@dkc/content";
  *
  * 参考の並び:
  *   アンカー企画 / 最新 / 最新のエッセイ / プロダクト / 近日公開 /
- *   スタジオ / テーマ別 ×4 / 連載から / ポッドキャスト / 法人向け
+ *   スタジオ / テーマ別 ×4 / 連載から / 法人向け
  */
 export type HomeSection = {
   key: string;
